@@ -10,7 +10,11 @@ All notable changes to this repository are documented here. The format follows
 
 - The French-only Minecraft page at `/minecraft/`: server address, port and version,
   whitelist access through Discord, the rules in short, and the optional « Ashulab 26.3 Fabric »
-  Prism modpack with its download and import links.
+  Prism modpack with its download and import links. It now also carries the « Nouveau joueur ? »
+  block and links each summary section to the guide.
+- The French-only Minecraft pages `/minecraft/premiers-pas/` (seven numbered steps for the first
+  ten minutes) and `/minecraft/guide/` (worlds, rules, towns, death, mailbox, chat, every player
+  command and the FAQ), added to `sitemap.xml`.
 - `assets/minecraft/ashulab-26.3-fabric-1.0.0.mrpack`, the modpack served by the Minecraft page.
 - `scripts/check_site.py` now ignores `prismlauncher:` links, like the other application schemes.
 

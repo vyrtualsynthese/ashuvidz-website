@@ -517,7 +517,8 @@ a {
   color: var(--muted);
 }
 
-.profile-list {
+.profile-list,
+.toc {
   display: flex;
   flex-wrap: wrap;
   gap: 0.1rem 1.5rem;
@@ -528,7 +529,8 @@ a {
 
 /* custom-text-decorations: a real underline follows the text across a line
    break; the old border-bottom was a 1px box under the whole inline box. */
-.profile-list a {
+.profile-list a,
+.toc a {
   display: inline-block;
   min-inline-size: 24px;
   padding-block: 0.2rem;
@@ -538,7 +540,8 @@ a {
   text-underline-offset: 0.2em;
 }
 
-.profile-list a:hover {
+.profile-list a:hover,
+.toc a:hover {
   color: var(--coral);
   text-decoration-color: var(--coral);
 }
@@ -581,6 +584,22 @@ a {
 .services span {
   color: var(--muted);
   font-size: 0.95em;
+}
+
+.steps {
+  display: grid;
+  gap: 1.6rem;
+  margin: 1.5rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.steps li::marker {
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.steps .section__title {
+  margin-bottom: 0.6rem;
 }
 
 .facts {

@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>Guide complet du serveur Minecraft</title>
+    <meta
+      name="description"
+      content="Guide complet du serveur Minecraft Ashulab&nbsp;: mondes et déplacements, règles, villes et parcelles, mort et tombes, boîte aux lettres, chat et équipes, toutes les commandes et questions fréquentes."
+    />
+    <link rel="canonical" href="https://ashuvidz.com/minecraft/guide/" />
+
+    <meta property="og:title" content="Guide complet du serveur Minecraft" />
+    <meta
+      property="og:description"
+      content="Guide complet du serveur Minecraft Ashulab&nbsp;: mondes et déplacements, règles, villes et parcelles, mort et tombes, boîte aux lettres, chat et équipes, toutes les commandes et questions fréquentes."
+    />
+    <meta property="og:image" content="https://ashuvidz.com/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Le A d’AshuVidz sur un fond nuit" />
+    <meta property="og:url" content="https://ashuvidz.com/minecraft/guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="AshuVidz" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#0a0f1e" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/Anton-Regular.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/IBMPlexMono-Regular.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="/" aria-label="AshuVidz, accueil">
+          <img src="/assets/Ashuvidz_Logo_trans.webp" alt="AshuVidz" width="44" height="44" />
+        </a>
+        <nav class="site-nav" aria-label="Pages">
+          <a href="/">Accueil</a>
+          <a href="/moi/">Moi</a>
+          <a href="/partenaires/">Partenaires</a>
+          <a href="/minecraft/" aria-current="page">Minecraft</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Langue">
+          <span class="lang-switch__current" lang="fr">FR</span>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenu" class="page">
+      <h1>Guide complet du serveur Minecraft</h1>
+      <p>
+        Ce guide rassemble toutes les informations utiles pour jouer sur Ashulab&nbsp;:
+        les mondes et les déplacements, les règles, les villes et parcelles, la mort et
+        les tombes, la boîte aux lettres, le chat et les équipes, toutes les commandes
+        joueur et les questions fréquentes.
+      </p>
+      <p class="note">
+        Nouveau sur le serveur&#8239;? Commencez par
+        <a href="/minecraft/premiers-pas/">Premiers pas en 10 minutes</a>. Dans le jeu,
+        toutes les commandes se tapent dans le chat&nbsp;: appuyez sur <strong>T</strong>
+        pour ouvrir le chat, tapez la commande, puis appuyez sur <strong>Entrée</strong>.
+      </p>
+
+      <nav class="section" aria-label="Sommaire">
+        <h2 class="section__title">Sommaire</h2>
+        <ul class="toc">
+          <li><a href="#mondes">Mondes et déplacements</a></li>
+          <li><a href="#regles">Règles</a></li>
+          <li><a href="#villes">Villes et parcelles</a></li>
+          <li><a href="#mort">Mort et tombes</a></li>
+          <li><a href="#boite-aux-lettres">Boîte aux lettres</a></li>
+          <li><a href="#chat">Chat et équipes</a></li>
+          <li><a href="#commandes">Toutes les commandes</a></li>
+          <li><a href="#faq">Questions fréquentes</a></li>
+        </ul>
+      </nav>
+
+      <section class="section" aria-labelledby="mondes">
+        <h2 class="section__title" id="mondes">Mondes et déplacements</h2>
+        <p>
+          Le serveur tourne sous Minecraft Java 26.3 avec Paper 26.3, en mode en ligne
+          avec un compte Microsoft officiel. L’adresse est
+          <code>minecraft.ashuvidz.com</code>, port <code>25565</code>. L’accès est sur
+          liste blanche&nbsp;: demandez-le sur le
+          <a
+            href="https://discord.gg/rzW36hah5x"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Discord Ashulab</a
+          >
+          avec votre nom de joueur Minecraft Java exact. Un administrateur vous ajoute à
+          la liste blanche et vous attribue un groupe (ami, VIP, viewer ou admin).
+        </p>
+        <ul class="services">
+          <li>
+            <strong>Communauté</strong>
+            <span>
+              Lobby permanent, ouvert à tous les joueurs autorisés. C’est là que vous
+              arrivez à la première connexion. Pas de PvP, pas de minerais, pas de
+              structures&nbsp;; inventaire conservé à la mort.
+            </span>
+          </li>
+          <li>
+            <strong>Amis</strong>
+            <span>
+              Lobby permanent réservé au groupe des amis. Pas de PvP, pas de minerais, pas
+              de structures&nbsp;; inventaire conservé à la mort.
+            </span>
+          </li>
+          <li>
+            <strong>VIP</strong>
+            <span>
+              Lobby permanent réservé aux abonnés et aux VIP. Pas de PvP, pas de minerais,
+              pas de structures&nbsp;; inventaire conservé à la mort.
+            </span>
+          </li>
+          <li>
+            <strong>Ferme</strong>
+            <span>
+              Monde saisonnier pour les ressources&nbsp;: minerais et structures vanilla,
+              PvP dans la nature, construction et minage libres dans la nature. Remis à
+              zéro à chaque nouvelle saison (la ferme devient un nouveau monde vierge).
+            </span>
+          </li>
+        </ul>
+        <p>
+          Chaque monde a son propre Nether et son propre End, reliés uniquement à ce
+          monde&nbsp;: aucun portail ne traverse d’un monde à l’autre. Chaque monde a
+          aussi sa propre frontière&nbsp;: un rayon qui commence à 2000 blocs et peut
+          grandir jusqu’à 6000 blocs selon l’activité, sans jamais rétrécir pendant la vie
+          d’une carte. Le rayon du Nether est divisé par 8, celui de l’End est le même que
+          celui de l’Overworld. Une nouvelle saison de la ferme repart de la frontière de
+          départ.
+        </p>
+        <div class="profile-group">
+          <h3>Se déplacer entre les mondes</h3>
+          <ul class="services">
+            <li>
+              <strong><code>/mvtp farm_s1</code></strong>
+              <span>Depuis un lobby, aller dans la ferme.</span>
+            </li>
+            <li>
+              <strong><code>/mvtp community</code></strong>
+              <span>Depuis la ferme, revenir au lobby Communauté.</span>
+            </li>
+          </ul>
+        </div>
+        <p class="note">
+          Le monde technique <code>world</code> n’est pas jouable&nbsp;: il est réservé à
+          l’opérateur et aucun joueur ne peut y accéder.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="regles">
+        <h2 class="section__title" id="regles">Règles</h2>
+        <ul class="services">
+          <li>
+            <strong>Lobby (Amis, Communauté, VIP)</strong>
+            <span>
+              PvP interdit partout, dans la nature comme dans les parcelles. Vous ne
+              construisez que dans les parcelles réclamées de votre ville&nbsp;; le reste
+              du terrain est protégé. À la mort, vous réapparaissez sans rien perdre.
+            </span>
+          </li>
+          <li>
+            <strong>Ferme</strong>
+            <span>
+              PvP autorisé dans la nature&nbsp;; les parcelles sont protégées et leur
+              propriétaire peut activer ou désactiver le PvP dessus. La nature est ouverte
+              au minage et à la construction. À la mort, tout l’inventaire reste dans une
+              tombe privée et la moitié de l’expérience est perdue.
+            </span>
+          </li>
+          <li>
+            <strong>Constructions</strong>
+            <span>
+              Construisez uniquement dans les parcelles de votre ville. Les parcelles
+              protègent les constructions, les coffres et les interrupteurs&nbsp;; les
+              blocs rares et les belles constructions doivent rester dans des parcelles,
+              jamais dans la nature non protégée.
+            </span>
+          </li>
+          <li>
+            <strong>Villes</strong>
+            <span>
+              Chaque joueur peut fonder sa propre ville&nbsp;; rejoindre une ville est
+              volontaire. Le maire gère les parcelles de la ville, pas celles des
+              habitants. Quitter une ville remet ses parcelles et leur contenu à la ville.
+            </span>
+          </li>
+          <li>
+            <strong>Économie et guerre</strong>
+            <span>
+              Il n’y a ni économie, ni impôts, ni guerre. Les réclamations ne peuvent pas
+              être prises par un autre joueur&nbsp;: vous ne pouvez pas voler la ville ou
+              la parcelle de quelqu’un d’autre.
+            </span>
+          </li>
+          <li>
+            <strong>Respect et modération</strong>
+            <span>
+              Les messages haineux, le harcèlement, les liens hors liste blanche et les
+              mots interdits sont filtrés sur les canaux de chat. Un modérateur peut
+              appliquer la sanction la plus juste pour arrêter un comportement&nbsp;; un
+              joueur sanctionné peut faire appel auprès d’un second membre de l’équipe.
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="villes">
+        <h2 class="section__title" id="villes">Villes et parcelles</h2>
+        <p>
+          Une ville est un ensemble de parcelles protégées. Une parcelle couvre un carré
+          de 16×16 blocs sur toute la hauteur du monde. Chaque joueur peut fonder sa propre
+          ville&nbsp;; rejoindre la ville d’un autre joueur est volontaire. La taille de la
+          ville augmente avec le nombre d’habitants&nbsp;: les paliers sont à 1, 3, 6, 10,
+          15 et 21 habitants, puis 28.
+        </p>
+        <ul class="services">
+          <li>
+            <strong>Protection d’une parcelle</strong>
+            <span>
+              Le propriétaire d’une parcelle contrôle la construction, la casse, les
+              coffres et les interrupteurs. Les autres habitants et les visiteurs n’ont
+              aucun droit par défaut. Le maire gère les parcelles de la ville (routes,
+              spawn, terrains publics), pas celles des habitants.
+            </span>
+          </li>
+          <li>
+            <strong>Parcelles abandonnées</strong>
+            <span>
+              Une parcelle abandonnée revient lentement à son état d’origine, pas
+              instantanément. Les blocs précieux et les coffres disparaissent avec elle au
+              lieu de tomber au sol. Une parcelle peut être réclamée de nouveau pendant
+              cette remise en état.
+            </span>
+          </li>
+          <li>
+            <strong>Quitter une ville</strong>
+            <span>
+              Quitter volontairement une ville remet votre parcelle et ce qu’elle contient
+              à la ville. Réfléchissez avant de taper la commande.
+            </span>
+          </li>
+        </ul>
+        <div class="profile-group">
+          <h3>Commandes de ville et de parcelle</h3>
+          <ul class="services">
+            <li>
+              <strong><code>/town new</code></strong>
+              <span>Fonde votre ville. Vous en êtes le maire.</span>
+            </li>
+            <li>
+              <strong><code>/town add &lt;joueur&gt;</code></strong>
+              <span>Invite un joueur à rejoindre votre ville.</span>
+            </li>
+            <li>
+              <strong><code>/town spawn</code></strong>
+              <span>Vous ramène au point de départ de votre ville.</span>
+            </li>
+            <li>
+              <strong><code>/town leave</code></strong>
+              <span>Quitte votre ville&nbsp;; vos parcelles et leur contenu reviennent à la ville.</span>
+            </li>
+            <li>
+              <strong><code>/plot claim</code></strong>
+              <span>Réclame une parcelle libre dans votre ville.</span>
+            </li>
+            <li>
+              <strong><code>/plot toggle pvp on|off</code></strong>
+              <span>Active ou désactive le PvP sur votre parcelle, dans la ferme.</span>
+            </li>
+          </ul>
+        </div>
+        <p class="note">
+          Si le maire quitte sa ville, il transfère la ville à un habitant avec
+          <code>/town set mayor</code> avant de partir.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="mort">
+        <h2 class="section__title" id="mort">Mort et tombes</h2>
+        <ul class="services">
+          <li>
+            <strong>Mort dans un lobby</strong>
+            <span>
+              Vous réapparaissez sans rien perdre&nbsp;: votre inventaire et votre
+              expérience restent avec vous et aucune tombe n’est créée.
+            </span>
+          </li>
+          <li>
+            <strong>Mort dans la ferme</strong>
+            <span>
+              Tout votre inventaire reste dans une tombe privée, armure, armes et outils
+              compris. La tombe n’expire pas et seul son propriétaire peut l’ouvrir, par un
+              clic droit. Le tueur et les autres joueurs ne peuvent jamais l’ouvrir.
+            </span>
+          </li>
+          <li>
+            <strong>Expérience</strong>
+            <span>
+              La moitié de votre expérience est perdue&nbsp;; l’autre moitié est conservée
+              dans la tombe et vous est rendue quand vous l’ouvrez.
+            </span>
+          </li>
+          <li>
+            <strong>Tombe protégée</strong>
+            <span>
+              Une tombe ne peut pas être cassée par un joueur, déplacée par un piston, ni
+              détruite par une explosion, et elle n’est pas récupérée automatiquement en
+              s’accroupissant. Si elle est détruite, son contenu est perdu plutôt que
+              dispersé dans la nature.
+            </span>
+          </li>
+          <li>
+            <strong>Lave, vide et limite</strong>
+            <span>
+              Une tombe tombée dans la lave ou dans le vide est replacée sur un bloc sûr.
+              Il n’y a pas de commande de téléportation vers la tombe. Un joueur peut avoir
+              jusqu’à 18 tombes&nbsp;: à la 19e mort, l’inventaire est conservé au lieu
+              d’être déposé.
+            </span>
+          </li>
+          <li>
+            <strong>Protection au respawn</strong>
+            <span>
+              Après chaque réapparition, vous êtes protégé du PvP pendant 180 secondes. La
+              protection s’arrête si vous attaquez le premier&nbsp;; elle ne protège pas
+              des monstres, de la lave ou du TNT.
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="boite-aux-lettres">
+        <h2 class="section__title" id="boite-aux-lettres">Boîte aux lettres</h2>
+        <p>
+          Les lobbies et la ferme ont chacun leur inventaire et leur coffre de l’End. Rien
+          de ce que vous portez dans la ferme ne passe tout seul dans un lobby&nbsp;: la
+          boîte aux lettres est le seul moyen de rapporter des ressources. Elle fonctionne
+          dans un seul sens, de la ferme vers un lobby.
+        </p>
+        <ul class="services">
+          <li>
+            <strong>Dans la ferme</strong>
+            <span>
+              Vous pouvez envoyer un colis à vous-même avec <code>/mb send package</code>,
+              mais pas ouvrir de boîte aux lettres.
+            </span>
+          </li>
+          <li>
+            <strong>Dans un lobby</strong>
+            <span>
+              Vous pouvez ouvrir votre boîte aux lettres avec <code>/mb open</code> et
+              récupérer vos colis, mais pas envoyer de colis.
+            </span>
+          </li>
+          <li>
+            <strong>Boîtes aux lettres physiques</strong>
+            <span>
+              Elles sont réservées aux lobbies&nbsp;; leur enregistrement est bloqué dans la
+              ferme. Aucun point de dépôt public ni PNJ de poste n’est installé.
+            </span>
+          </li>
+        </ul>
+        <div class="profile-group">
+          <h3>Commandes de boîte aux lettres</h3>
+          <ul class="services">
+            <li>
+              <strong><code>/mb send package</code></strong>
+              <span>Dans la ferme uniquement&nbsp;: envoie un colis à vous-même.</span>
+            </li>
+            <li>
+              <strong><code>/mb open</code></strong>
+              <span>Dans un lobby uniquement&nbsp;: ouvre votre boîte aux lettres et récupère les colis.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="chat">
+        <h2 class="section__title" id="chat">Chat et équipes</h2>
+        <p>
+          Le chat normal est un chat de proximité&nbsp;: par défaut, un message part aux
+          joueurs à moins de 100 blocs dans le même monde. Chaque monde a aussi son canal
+          <code>monde_&lt;id&gt;</code> (les messages restent dans ce monde) et le canal
+          <code>global</code> est disponible. Un délai de 3 secondes, le blocage des
+          répétitions, des liens hors liste blanche et des mots interdits s’appliquent sur
+          ces canaux.
+        </p>
+        <ul class="services">
+          <li>
+            <strong>Canaux</strong>
+            <span>
+              <code>/c list</code> affiche les canaux disponibles et <code>/c &lt;canal&gt;</code>
+              change votre canal actif.
+            </span>
+          </li>
+          <li>
+            <strong>Messages privés</strong>
+            <span>
+              <code>/msg &lt;joueur&gt; &lt;message&gt;</code> chuchote à un joueur,
+              <code>/r &lt;message&gt;</code> répond au dernier message privé reçu et
+              <code>/ignore &lt;joueur&gt;</code> bloque les messages d’un joueur.
+            </span>
+          </li>
+          <li>
+            <strong>Équipe</strong>
+            <span>
+              <code>/team</code> ouvre le menu d’équipe. Les invitations sont cliquables et
+              les dégâts entre équipiers sont désactivés par défaut.
+              <code>/tc &lt;message&gt;</code> écrit dans le chat d’équipe (alias
+              <code>/tchat</code>).
+            </span>
+          </li>
+          <li>
+            <strong>Ville et nation</strong>
+            <span>
+              <code>/vchat &lt;message&gt;</code> parle à votre ville et
+              <code>/nchat &lt;message&gt;</code> à votre nation, sans changer de canal
+              actif. Un joueur sans ville ou sans nation ne peut pas utiliser le canal
+              correspondant.
+            </span>
+          </li>
+          <li>
+            <strong>Voix</strong>
+            <span>
+              La voix par proximité n’est pas installée sur le serveur&nbsp;: le chat texte
+              suffit et ne demande aucun mod.
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="commandes">
+        <h2 class="section__title" id="commandes">Toutes les commandes</h2>
+        <p>
+          Voici toutes les commandes mises à disposition des joueurs, regroupées par
+          usage. Tapez-les dans le chat, après avoir appuyé sur <strong>T</strong>.
+        </p>
+
+        <div class="profile-group">
+          <h3>Aide et signalement</h3>
+          <ul class="services">
+            <li>
+              <strong><code>/trigger aide</code></strong>
+              <span>Rouvre le guide français cliquable en jeu, dans tous les mondes.</span>
+            </li>
+            <li>
+              <strong><code>/helpop &lt;message&gt;</code></strong>
+              <span>Envoie une demande d’aide ou un signalement à l’équipe de modération.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="profile-group">
+          <h3>Voyager</h3>
+          <ul class="services">
+            <li>
+              <strong><code>/mvtp farm_s1</code></strong>
+              <span>Depuis un lobby, aller dans la ferme.</span>
+            </li>
+            <li>
+              <strong><code>/mvtp community</code></strong>
+              <span>Depuis la ferme, revenir au lobby Communauté.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="profile-group">
+          <h3>Ville et parcelles</h3>
+          <ul class="services">
+            <li>
+              <strong><code>/town new</code></strong>
+              <span>Fonde votre ville&nbsp;; vous en êtes le maire.</span>
+            </li>
+            <li>
+              <strong><code>/town add &lt;joueur&gt;</code></strong>
+              <span>Invite un joueur à rejoindre votre ville.</span>
+            </li>
+            <li>
+              <strong><code>/town spawn</code></strong>
+              <span>Revenir au point de départ de votre ville.</span>
+            </li>
+            <li>
+              <strong><code>/town leave</code></strong>
+              <span>Quitter votre ville&nbsp;; vos parcelles et leur contenu reviennent à la ville.</span>
+            </li>
+            <li>
+              <strong><code>/plot claim</code></strong>
+              <span>Réclamer une parcelle libre dans votre ville.</span>
+            </li>
+            <li>
+              <strong><code>/plot toggle pvp on|off</code></strong>
+              <span>Activer ou désactiver le PvP sur votre parcelle, dans la ferme.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="profile-group">
+          <h3>Boîte aux lettres</h3>
+          <ul class="services">
+            <li>
+              <strong><code>/mb send package</code></strong>
+              <span>Dans la ferme uniquement&nbsp;: envoyer un colis à vous-même.</span>
+            </li>
+            <li>
+              <strong><code>/mb open</code></strong>
+              <span>Dans un lobby uniquement&nbsp;: ouvrir votre boîte aux lettres.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="profile-group">
+          <h3>Chat et équipes</h3>
+          <ul class="services">
+            <li>
+              <strong><code>/c list</code></strong>
+              <span>Afficher les canaux de chat disponibles dans votre monde.</span>
+            </li>
+            <li>
+              <strong><code>/c &lt;canal&gt;</code></strong>
+              <span>Changer de canal de chat actif.</span>
+            </li>
+            <li>
+              <strong><code>/msg &lt;joueur&gt; &lt;message&gt;</code></strong>
+              <span>Envoyer un message privé à un joueur.</span>
+            </li>
+            <li>
+              <strong><code>/r &lt;message&gt;</code></strong>
+              <span>Répondre au dernier message privé reçu.</span>
+            </li>
+            <li>
+              <strong><code>/ignore &lt;joueur&gt;</code></strong>
+              <span>Bloquer les messages d’un joueur.</span>
+            </li>
+            <li>
+              <strong><code>/team</code></strong>
+              <span>Ouvrir le menu d’équipe.</span>
+            </li>
+            <li>
+              <strong><code>/tc &lt;message&gt;</code></strong>
+              <span>Parler dans le chat de votre équipe (alias <code>/tchat</code>).</span>
+            </li>
+            <li>
+              <strong><code>/vchat &lt;message&gt;</code></strong>
+              <span>Parler à votre ville.</span>
+            </li>
+            <li>
+              <strong><code>/nchat &lt;message&gt;</code></strong>
+              <span>Parler à votre nation.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq">
+        <h2 class="section__title" id="faq">Questions fréquentes</h2>
+        <ul class="services">
+          <li>
+            <strong>Comment rejoindre le serveur&#8239;?</strong>
+            <span>
+              Demandez la liste blanche sur le
+              <a
+                href="https://discord.gg/rzW36hah5x"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Discord Ashulab</a
+              >
+              avec votre nom de joueur Minecraft Java exact, puis attendez la confirmation
+              d’un administrateur. Le serveur utilise l’adresse
+              <code>minecraft.ashuvidz.com</code>, port <code>25565</code>. Un compte
+              Minecraft Java légitime et le mode en ligne sont obligatoires.
+            </span>
+          </li>
+          <li>
+            <strong>Faut-il installer des mods&#8239;?</strong>
+            <span>
+              Aucun mod n’est requis&nbsp;: le serveur est entièrement jouable sur un
+              client vanilla. Les mods côté client optionnels (performance, confort,
+              accessibilité) sont acceptés. Un mod ou un modpack précis ne devient requis
+              que sur une dérogation écrite de l’opérateur.
+            </span>
+          </li>
+          <li>
+            <strong>Y a-t-il une économie ou de la guerre&#8239;?</strong>
+            <span>
+              Non. Il n’y a ni économie, ni impôts, ni guerre, et les réclamations ne
+              peuvent pas être prises par un autre joueur. Le serveur est en bêta et
+              ouvert sur liste blanche&nbsp;; l’ouverture au public reste une décision
+              ultérieure de l’opérateur.
+            </span>
+          </li>
+          <li>
+            <strong>Dans quelle langue est le serveur&#8239;?</strong>
+            <span>
+              Tout ce qu’un joueur lit en jeu est en français&nbsp;: les messages du
+              serveur, les villes, les tombes, les menus et le guide. Les échanges entre
+              joueurs restent libres.
+            </span>
+          </li>
+          <li>
+            <strong>Pourquoi mes ressources de la ferme ne sont-elles pas dans le lobby&#8239;?</strong>
+            <span>
+              Les lobbies et la ferme ont des inventaires séparés. Passez par la boîte aux
+              lettres&nbsp;: <code>/mb send package</code> dans la ferme, puis
+              <code>/mb open</code> dans un lobby.
+            </span>
+          </li>
+          <li>
+            <strong>Que se passe-t-il au changement de saison de la ferme&#8239;?</strong>
+            <span>
+              Une nouvelle saison crée un nouveau monde de ferme, avec de nouveaux
+              inventaires, de nouvelles parcelles et une frontière remise à sa taille de
+              départ. Les ressources qui n’ont pas été rapportées dans un lobby restent
+              dans l’ancienne saison.
+            </span>
+          </li>
+          <li>
+            <strong>Puis-je utiliser <code>/mvtp world</code>&#8239;?</strong>
+            <span>
+              Non. Le monde <code>world</code> est un monde technique réservé à
+              l’opérateur&nbsp;; il n’est pas jouable et aucun joueur ne peut y accéder.
+            </span>
+          </li>
+          <li>
+            <strong>Comment signaler un problème ou faire appel d’une sanction&#8239;?</strong>
+            <span>
+              En jeu, tapez <code>/helpop &lt;message&gt;</code>. Sur le
+              <a
+                href="https://discord.gg/rzW36hah5x"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Discord Ashulab</a
+              >, vous pouvez aussi écrire dans le salon de signalement ou d’appel indiqué
+              par l’équipe.
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="pour-aller-plus-loin">
+        <h2 class="section__title" id="pour-aller-plus-loin">Pour aller plus loin</h2>
+        <p>
+          Vous débutez&#8239;? Suivez
+          <a href="/minecraft/premiers-pas/">Premiers pas en 10 minutes</a>, les sept
+          étapes de vos premières minutes sur le serveur.
+        </p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/minecraft/premiers-pas/">Premiers pas en 10 minutes</a>
+          <a class="btn" href="/minecraft/">Revenir à la page Minecraft</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <a href="mailto:ashuvidz@gmail.com">ashuvidz@gmail.com</a>
+        <span>© 2026 AshuVidz</span>
+      </div>
+    </footer>
+  </body>
+</html>
