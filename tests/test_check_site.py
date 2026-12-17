@@ -90,6 +90,21 @@ class CheckSiteTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("EXTERNAL-REL", result.stdout)
 
+    def test_blank_target_without_window_cue(self):
+        result = self.run_check("broken-cue")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("EXTERNAL-CUE", result.stdout)
+
+    def test_internal_destination_missing_from_twin(self):
+        result = self.run_check("broken-internal-parity")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("PARITY", result.stdout)
+
+    def test_french_only_link_on_english_page_needs_lang_and_cue(self):
+        result = self.run_check("broken-lang-cue")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("LANG-CUE", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

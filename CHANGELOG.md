@@ -6,6 +6,23 @@ All notable changes to this repository are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Mobile and accessibility refinements across the site: the header keeps its four links on one row
+  at 320 px, mono labels have a 14 px floor, standalone links meet the 24 px touch target and
+  inline prose links keep their padding without breaking paragraphs.
+- The partner audience figures use a two-column grid on phones.
+- External links that open a new tab announce « nouvelle fenêtre » / “new window” to assistive
+  technology, and French-only Minecraft links on English pages carry `lang="fr"` and a `(FR)` cue.
+- The English home hero offers the same Minecraft destinations as the French home, with a `(FR)`
+  cue on the French-only pages.
+- The Minecraft guide and first-steps pages add return-to-top links and move keyboard focus to the
+  targeted headings; command examples are block-level rows in the mono face; all three Minecraft
+  pages show a « Mis à jour le 17 décembre 2026 » date (also in the guide footer).
+- `scripts/check_site.py` now compares internal destinations between language twins, requires a
+  new-window cue on `target="_blank"` links, and checks `lang="fr"` plus the `(FR)` cue on
+  French-only Minecraft links from English pages.
+
 ### Added
 
 - The French-only Minecraft page at `/minecraft/`: server address, port and version,
@@ -14,7 +31,8 @@ All notable changes to this repository are documented here. The format follows
   block and links each summary section to the guide.
 - The French-only Minecraft pages `/minecraft/premiers-pas/` (seven numbered steps for the first
   ten minutes) and `/minecraft/guide/` (worlds, rules, towns, death, mailbox, chat, every player
-  command and the FAQ), added to `sitemap.xml`.
+  command and the FAQ), added to `sitemap.xml`. The `/minecraft/` hub links both pages through
+  cards and a guide directory, with direct links from the home page and the shared footer.
 - `assets/minecraft/ashulab-26.3-fabric-1.0.0.mrpack`, the modpack served by the Minecraft page.
 - `scripts/check_site.py` now ignores `prismlauncher:` links, like the other application schemes.
 

@@ -27,8 +27,13 @@ python3 -m unittest discover -s tests
 
 The checker needs nothing but the Python standard library. It reads every page and reports broken
 internal links, empty `href`, missing head metadata, a broken French/English twin, hreflang that
-does not point back, a page missing from the sitemap, French typography slips and external links
-without the right `rel`. It prints one line per problem and exits non-zero when there is any.
+does not point back, twin pages whose internal destinations differ, a page missing from the
+sitemap, French typography slips, external links without the right `rel` or a new-window cue, and
+French-only Minecraft links on an English page without `lang="fr"` and a `(FR)` cue. It prints one
+line per problem and exits non-zero when there is any.
+
+The Minecraft pages carry a « Mis à jour le … » date; update it on the hub, first-steps page and
+guide whenever a server rule or command changes.
 
 ## Update and deploy
 
@@ -50,7 +55,7 @@ sidecar has not run yet or failed; check `kubectl logs` on the `ashuvidz` deploy
 | `index.html` | The French home page: the promise and the three destinations. |
 | `moi/index.html` | The French about page: who is behind the channel, and every profile. |
 | `partenaires/index.html` | The French partners page: paid formats, audience figures, clients. |
-| `minecraft/index.html` | The French-only Minecraft hub: address, whitelist access, rules summary, first-steps block and optional modpack. |
+| `minecraft/index.html` | The French-only Minecraft hub: server facts, link cards to the first-steps page and the guide, guide directory, rules summary and optional modpack. |
 | `minecraft/premiers-pas/index.html` | The French-only first-steps page: seven numbered steps for the first ten minutes. |
 | `minecraft/guide/index.html` | The French-only complete player reference: worlds, rules, towns, death, mailbox, chat, commands and FAQ. |
 | `en/index.html`, `en/about/index.html`, `en/partners/index.html` | The same three pages in English. |
