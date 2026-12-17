@@ -150,7 +150,8 @@ a {
 
 .site-nav {
   display: flex;
-  gap: clamp(0.9rem, 2vw, 1.6rem);
+  flex-wrap: wrap;
+  gap: 0 clamp(0.9rem, 2vw, 1.6rem);
   margin-left: auto;
 }
 
@@ -441,10 +442,6 @@ a {
     margin-left: auto;
   }
 
-  .page {
-    padding-top: 8.5rem;
-  }
-
   .site-nav {
     order: 3;
     width: 100%;
@@ -672,4 +669,21 @@ a {
   font-size: var(--size-label);
   letter-spacing: 0.04em;
   color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  /* On a phone the nav can wrap to two lines on inner pages; let the header
+     flow above the content instead of overlapping the title. The home page
+     keeps the header over the hero image and leaves room for the wrapped nav. */
+  body:has(> main.page) .site-header {
+    position: static;
+  }
+
+  body:has(> main.page) .page {
+    padding-top: 1.5rem;
+  }
+
+  .hero__copy {
+    padding-top: max(22svh, 11rem);
+  }
 }
