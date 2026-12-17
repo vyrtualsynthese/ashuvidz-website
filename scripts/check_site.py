@@ -22,7 +22,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
-SKIP_SCHEMES = ("http://", "https://", "mailto:", "tel:", "data:", "#")
+SKIP_SCHEMES = ("http://", "https://", "mailto:", "tel:", "data:", "prismlauncher:", "#")
 IGNORED_DIRS = {".git", ".superpowers", "tests", "docs", "scripts"}
 AFFILIATE_HOSTS = ("instant-gaming.com", "robertsspaceindustries.com", "amzn.to")
 REQUIRED_META = ("og:title", "og:description", "og:image", "og:url")
