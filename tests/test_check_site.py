@@ -50,6 +50,11 @@ class CheckSiteTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("PARITY", result.stdout)
 
+    def test_french_only_page_needs_no_english_twin(self):
+        result = self.run_check("french-only")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.strip(), "")
+
     def test_english_page_without_french_twin(self):
         result = self.run_check("broken-orphan-en")
         self.assertEqual(result.returncode, 1)

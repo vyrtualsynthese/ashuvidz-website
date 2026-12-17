@@ -199,6 +199,10 @@ def check_hreflang(pages: list[Page], by_canonical: dict[str, Page], problems: l
         alts = page.alternates
         own = primary_lang(page.lang)
         other = "en" if own == "fr" else "fr"
+        # A French page that declares no alternate is French-only by design:
+        # the Minecraft page has no English twin.
+        if own == "fr" and not alts:
+            continue
         for key in ("fr", "en", "x-default"):
             if key not in alts:
                 problems.append(f"{page.rel}: HREFLANG: missing hreflang={key}")
