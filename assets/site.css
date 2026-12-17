@@ -309,6 +309,29 @@ a {
   text-wrap: pretty;
 }
 
+.hero__more {
+  position: relative;
+  z-index: 2;
+  margin: 1.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--size-label);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.hero__more a {
+  display: inline-block;
+  padding-block: 0.2rem;
+  color: var(--paper);
+  text-decoration-color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+
+.hero__more a:hover {
+  color: var(--coral);
+  text-decoration-color: var(--coral);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -400,6 +423,62 @@ a {
 
 .site-footer a:hover {
   color: var(--paper);
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.hub-card {
+  padding-left: 1rem;
+  border-left: 2px solid var(--coral);
+}
+
+.hub-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05em;
+  font-weight: 600;
+}
+
+.hub-card h3 a {
+  display: inline-block;
+  padding-block: 0.2rem;
+  color: var(--paper);
+  text-decoration-color: var(--muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.hub-card h3 a:hover {
+  color: var(--coral);
+  text-decoration-color: var(--coral);
+}
+
+.hub-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95em;
+}
+
+.services a {
+  display: inline-block;
+  padding-block: 0.2rem;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+
+.services a:hover {
+  color: var(--coral);
+  text-decoration-color: var(--coral);
 }
 
 @keyframes rise {

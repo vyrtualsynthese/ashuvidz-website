@@ -14,7 +14,8 @@ All notable changes to this repository are documented here. The format follows
   block and links each summary section to the guide.
 - The French-only Minecraft pages `/minecraft/premiers-pas/` (seven numbered steps for the first
   ten minutes) and `/minecraft/guide/` (worlds, rules, towns, death, mailbox, chat, every player
-  command and the FAQ), added to `sitemap.xml`.
+  command and the FAQ), added to `sitemap.xml`. The `/minecraft/` hub links both pages through
+  cards and a guide directory, with direct links from the home page and the shared footer.
 - `assets/minecraft/ashulab-26.3-fabric-1.0.0.mrpack`, the modpack served by the Minecraft page.
 - `scripts/check_site.py` now ignores `prismlauncher:` links, like the other application schemes.
 
