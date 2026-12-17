@@ -7,9 +7,9 @@ ROOT defaults to the repository root. Prints one line per problem as
 `<path>: <RULE>: <message>` and exits 1 when anything is wrong.
 
 Rules: LINK-INTERNAL, LINK-EMPTY, HEAD-REQUIRED, HREFLANG, PARITY, SITEMAP,
-FR-TYPO, EXTERNAL-REL. French typography follows brand/production-guide.md:
-U+00A0 before `:` and `;`, U+202F before `!` and `?`, typographic apostrophe,
-no em or en dash, no full stop at the end of a heading.
+FR-TYPO, EXTERNAL-REL, EXTERNAL-CUE, LANG-CUE. French typography follows
+brand/production-guide.md: U+00A0 before `:` and `;`, U+202F before `!` and `?`,
+typographic apostrophe, no em or en dash, no full stop at the end of a heading.
 """
 
 from __future__ import annotations
@@ -28,6 +28,16 @@ AFFILIATE_HOSTS = ("instant-gaming.com", "robertsspaceindustries.com", "amzn.to"
 REQUIRED_META = ("og:title", "og:description", "og:image", "og:url")
 TYPO_FIELDS = ("description", "og:title", "og:description", "og:image:alt", "twitter:title", "twitter:description")
 HEADINGS = ("h1", "h2", "h3", "h4", "h5", "h6")
+# French and English twins use different slugs for the same page; the language
+# switch links to the other slug, so both sides compare equal once mapped.
+TWIN_SLUGS = {
+    "/en/": "/",
+    "/en/about/": "/moi/",
+    "/en/partners/": "/partenaires/",
+}
+WINDOW_CUE = {"fr": "nouvelle fenêtre", "en": "new window"}
+FRENCH_ONLY_PREFIXES = ("/minecraft/",)
+FRENCH_ONLY_CUE = "(FR)"
 
 
 class PageParser(HTMLParser):
@@ -44,6 +54,7 @@ class PageParser(HTMLParser):
         self._in_title = False
         self._skip = 0
         self._heading: str | None = None
+        self._anchor: int | None = None
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
@@ -60,7 +71,9 @@ class PageParser(HTMLParser):
         elif tag == "link":
             self.links.append(a)
         elif tag == "a":
+            a["text"] = ""
             self.anchors.append(a)
+            self._anchor = len(self.anchors) - 1
         elif tag in ("img", "script", "iframe", "source"):
             if a.get("src"):
                 self.sources.append(a["src"])
@@ -73,6 +86,8 @@ class PageParser(HTMLParser):
             self._in_title = False
         elif tag in ("script", "style"):
             self._skip = max(0, self._skip - 1)
+        elif tag == "a":
+            self._anchor = None
         elif tag in HEADINGS:
             self._heading = None
 
@@ -82,6 +97,8 @@ class PageParser(HTMLParser):
             return
         if self._skip:
             return
+        if self._anchor is not None:
+            self.anchors[self._anchor]["text"] += data
         self.texts.append((self._heading, data))
 
 
@@ -181,15 +198,44 @@ def check_typo(page: Page, problems: list[str]) -> None:
             problems.append(f"{page.rel}: FR-TYPO: plain space before punctuation in {field}")
 
 
+def accessible_name(anchor: dict[str, str]) -> str:
+    return (anchor.get("aria-label") or anchor.get("text") or "").strip()
+
+
 def check_external_rel(page: Page, problems: list[str]) -> None:
+    own = primary_lang(page.lang)
     for anchor in page.anchors:
         href = anchor.get("href", "")
         rel = anchor.get("rel", "").split()
-        if anchor.get("target") == "_blank" and "noopener" not in rel:
-            problems.append(f"{page.rel}: EXTERNAL-REL: target=_blank without noopener in {href}")
+        if anchor.get("target") == "_blank":
+            if "noopener" not in rel:
+                problems.append(f"{page.rel}: EXTERNAL-REL: target=_blank without noopener in {href}")
+            cue = WINDOW_CUE.get(own)
+            if cue and cue.casefold() not in accessible_name(anchor).casefold():
+                problems.append(
+                    f"{page.rel}: EXTERNAL-CUE: target=_blank link without « {cue} » in {href}"
+                )
         host = urlparse(href).hostname or ""
         if any(host == h or host.endswith("." + h) for h in AFFILIATE_HOSTS) and "sponsored" not in rel:
             problems.append(f"{page.rel}: EXTERNAL-REL: partner link without sponsored in {href}")
+
+
+def check_french_only_links(page: Page, problems: list[str]) -> None:
+    if primary_lang(page.lang) == "fr":
+        return
+    for anchor in page.anchors:
+        href = anchor.get("href", "")
+        if not href.startswith(FRENCH_ONLY_PREFIXES):
+            continue
+        name = accessible_name(anchor)
+        if anchor.get("lang", "").lower() != "fr":
+            problems.append(
+                f"{page.rel}: LANG-CUE: French-only link without lang=fr in {href}"
+            )
+        if FRENCH_ONLY_CUE not in name:
+            problems.append(
+                f"{page.rel}: LANG-CUE: French-only link without {FRENCH_ONLY_CUE} cue in {href}"
+            )
 
 
 def check_hreflang(pages: list[Page], by_canonical: dict[str, Page], problems: list[str]) -> None:
@@ -242,6 +288,18 @@ def outbound_hosts(page: Page) -> set[str]:
     return hosts
 
 
+def internal_destinations(page: Page) -> set[str]:
+    found = set()
+    for anchor in page.anchors:
+        href = anchor.get("href", "")
+        if not href.startswith("/") or href.startswith("//"):
+            continue
+        path, sep, fragment = href.partition("#")
+        mapped = TWIN_SLUGS.get(path, path)
+        found.add(mapped + (sep + fragment if sep else ""))
+    return found
+
+
 def check_parity(pages: list[Page], by_canonical: dict[str, Page], problems: list[str]) -> None:
     seen = set()
     for page in pages:
@@ -258,6 +316,15 @@ def check_parity(pages: list[Page], by_canonical: dict[str, Page], problems: lis
         right = {s for s in twin.sources if s.startswith("/")}
         if left != right:
             problems.append(f"{page.rel}: PARITY: the twin does not use the same assets")
+        left_internal = internal_destinations(page)
+        right_internal = internal_destinations(twin)
+        if left_internal != right_internal:
+            only_here = ", ".join(sorted(left_internal - right_internal)) or "none"
+            only_twin = ", ".join(sorted(right_internal - left_internal)) or "none"
+            problems.append(
+                f"{page.rel}: PARITY: internal destinations differ from twin "
+                f"(only here: {only_here}; only in twin: {only_twin})"
+            )
 
 
 def check_sitemap(root: Path, pages: list[Page], problems: list[str]) -> None:
@@ -304,6 +371,7 @@ def check_site(root: Path) -> list[str]:
         check_head(page, problems)
         check_typo(page, problems)
         check_external_rel(page, problems)
+        check_french_only_links(page, problems)
     check_hreflang(pages, by_canonical, problems)
     check_parity(pages, by_canonical, problems)
     check_sitemap(root, pages, problems)
