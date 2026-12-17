@@ -50,7 +50,7 @@ sidecar has not run yet or failed; check `kubectl logs` on the `ashuvidz` deploy
 | `index.html` | The French home page: the promise and the three destinations. |
 | `moi/index.html` | The French about page: who is behind the channel, and every profile. |
 | `partenaires/index.html` | The French partners page: paid formats, audience figures, clients. |
-| `minecraft/index.html` | The French-only Minecraft hub: address, whitelist access, rules summary, first-steps block and optional modpack. |
+| `minecraft/index.html` | The French-only Minecraft hub: server facts, link cards to the first-steps page and the guide, guide directory, rules summary and optional modpack. |
 | `minecraft/premiers-pas/index.html` | The French-only first-steps page: seven numbered steps for the first ten minutes. |
 | `minecraft/guide/index.html` | The French-only complete player reference: worlds, rules, towns, death, mailbox, chat, commands and FAQ. |
 | `en/index.html`, `en/about/index.html`, `en/partners/index.html` | The same three pages in English. |
