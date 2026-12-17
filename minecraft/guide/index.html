@@ -69,6 +69,7 @@
 
     <main id="contenu" class="page">
       <h1>Guide complet du serveur Minecraft</h1>
+      <p class="stamp">Mis à jour le 17 décembre 2026</p>
       <p>
         Ce guide rassemble toutes les informations utiles pour jouer sur Ashulab&nbsp;:
         les mondes et les déplacements, les règles, les villes et parcelles, la mort et
@@ -83,7 +84,7 @@
       </p>
 
       <nav class="section" aria-label="Sommaire">
-        <h2 class="section__title">Sommaire</h2>
+        <h2 class="section__title" id="sommaire" tabindex="-1">Sommaire</h2>
         <ul class="toc">
           <li><a href="#mondes">Mondes et déplacements</a></li>
           <li><a href="#regles">Règles</a></li>
@@ -97,7 +98,7 @@
       </nav>
 
       <section class="section" aria-labelledby="mondes">
-        <h2 class="section__title" id="mondes">Mondes et déplacements</h2>
+        <h2 class="section__title" id="mondes" tabindex="-1">Mondes et déplacements</h2>
         <p>
           Le serveur tourne sous Minecraft Java 26.3 avec Paper 26.3, en mode en ligne
           avec un compte Microsoft officiel. L’adresse est
@@ -107,7 +108,7 @@
             href="https://discord.gg/rzW36hah5x"
             target="_blank"
             rel="noopener noreferrer"
-            >Discord Ashulab</a
+            >Discord Ashulab<span class="visually-hidden"> (nouvelle fenêtre)</span></a
           >
           avec votre nom de joueur Minecraft Java exact. Un administrateur vous ajoute à
           la liste blanche et vous attribue un groupe (ami, VIP, viewer ou admin).
@@ -157,11 +158,11 @@
           <h3>Se déplacer entre les mondes</h3>
           <ul class="services">
             <li>
-              <strong><code>/mvtp farm_s1</code></strong>
+              <strong class="command"><code>/mvtp farm_s1</code></strong>
               <span>Depuis un lobby, aller dans la ferme.</span>
             </li>
             <li>
-              <strong><code>/mvtp community</code></strong>
+              <strong class="command"><code>/mvtp community</code></strong>
               <span>Depuis la ferme, revenir au lobby Communauté.</span>
             </li>
           </ul>
@@ -170,10 +171,11 @@
           Le monde technique <code>world</code> n’est pas jouable&nbsp;: il est réservé à
           l’opérateur et aucun joueur ne peut y accéder.
         </p>
-      </section>
+              <p class="back-to-top"><a href="#sommaire">Retour au sommaire</a></p>
+</section>
 
       <section class="section" aria-labelledby="regles">
-        <h2 class="section__title" id="regles">Règles</h2>
+        <h2 class="section__title" id="regles" tabindex="-1">Règles</h2>
         <ul class="services">
           <li>
             <strong>Lobby (Amis, Communauté, VIP)</strong>
@@ -227,10 +229,11 @@
             </span>
           </li>
         </ul>
-      </section>
+              <p class="back-to-top"><a href="#sommaire">Retour au sommaire</a></p>
+</section>
 
       <section class="section" aria-labelledby="villes">
-        <h2 class="section__title" id="villes">Villes et parcelles</h2>
+        <h2 class="section__title" id="villes" tabindex="-1">Villes et parcelles</h2>
         <p>
           Une ville est un ensemble de parcelles protégées. Une parcelle couvre un carré
           de 16×16 blocs sur toute la hauteur du monde. Chaque joueur peut fonder sa propre
@@ -269,27 +272,27 @@
           <h3>Commandes de ville et de parcelle</h3>
           <ul class="services">
             <li>
-              <strong><code>/town new</code></strong>
+              <strong class="command"><code>/town new</code></strong>
               <span>Fonde votre ville. Vous en êtes le maire.</span>
             </li>
             <li>
-              <strong><code>/town add &lt;joueur&gt;</code></strong>
+              <strong class="command"><code>/town add &lt;joueur&gt;</code></strong>
               <span>Invite un joueur à rejoindre votre ville.</span>
             </li>
             <li>
-              <strong><code>/town spawn</code></strong>
+              <strong class="command"><code>/town spawn</code></strong>
               <span>Vous ramène au point de départ de votre ville.</span>
             </li>
             <li>
-              <strong><code>/town leave</code></strong>
+              <strong class="command"><code>/town leave</code></strong>
               <span>Quitte votre ville&nbsp;; vos parcelles et leur contenu reviennent à la ville.</span>
             </li>
             <li>
-              <strong><code>/plot claim</code></strong>
+              <strong class="command"><code>/plot claim</code></strong>
               <span>Réclame une parcelle libre dans votre ville.</span>
             </li>
             <li>
-              <strong><code>/plot toggle pvp on|off</code></strong>
+              <strong class="command"><code>/plot toggle pvp on|off</code></strong>
               <span>Active ou désactive le PvP sur votre parcelle, dans la ferme.</span>
             </li>
           </ul>
@@ -298,10 +301,11 @@
           Si le maire quitte sa ville, il transfère la ville à un habitant avec
           <code>/town set mayor</code> avant de partir.
         </p>
-      </section>
+              <p class="back-to-top"><a href="#sommaire">Retour au sommaire</a></p>
+</section>
 
       <section class="section" aria-labelledby="mort">
-        <h2 class="section__title" id="mort">Mort et tombes</h2>
+        <h2 class="section__title" id="mort" tabindex="-1">Mort et tombes</h2>
         <ul class="services">
           <li>
             <strong>Mort dans un lobby</strong>
@@ -352,10 +356,11 @@
             </span>
           </li>
         </ul>
-      </section>
+              <p class="back-to-top"><a href="#sommaire">Retour au sommaire</a></p>
+</section>
 
       <section class="section" aria-labelledby="boite-aux-lettres">
-        <h2 class="section__title" id="boite-aux-lettres">Boîte aux lettres</h2>
+        <h2 class="section__title" id="boite-aux-lettres" tabindex="-1">Boîte aux lettres</h2>
         <p>
           Les lobbies et la ferme ont chacun leur inventaire et leur coffre de l’End. Rien
           de ce que vous portez dans la ferme ne passe tout seul dans un lobby&nbsp;: la
@@ -389,19 +394,20 @@
           <h3>Commandes de boîte aux lettres</h3>
           <ul class="services">
             <li>
-              <strong><code>/mb send package</code></strong>
+              <strong class="command"><code>/mb send package</code></strong>
               <span>Dans la ferme uniquement&nbsp;: envoie un colis à vous-même.</span>
             </li>
             <li>
-              <strong><code>/mb open</code></strong>
+              <strong class="command"><code>/mb open</code></strong>
               <span>Dans un lobby uniquement&nbsp;: ouvre votre boîte aux lettres et récupère les colis.</span>
             </li>
           </ul>
         </div>
-      </section>
+              <p class="back-to-top"><a href="#sommaire">Retour au sommaire</a></p>
+</section>
 
       <section class="section" aria-labelledby="chat">
-        <h2 class="section__title" id="chat">Chat et équipes</h2>
+        <h2 class="section__title" id="chat" tabindex="-1">Chat et équipes</h2>
         <p>
           Le chat normal est un chat de proximité&nbsp;: par défaut, un message part aux
           joueurs à moins de 100 blocs dans le même monde. Chaque monde a aussi son canal
@@ -452,10 +458,11 @@
             </span>
           </li>
         </ul>
-      </section>
+              <p class="back-to-top"><a href="#sommaire">Retour au sommaire</a></p>
+</section>
 
       <section class="section" aria-labelledby="commandes">
-        <h2 class="section__title" id="commandes">Toutes les commandes</h2>
+        <h2 class="section__title" id="commandes" tabindex="-1">Toutes les commandes</h2>
         <p>
           Voici toutes les commandes mises à disposition des joueurs, regroupées par
           usage. Tapez-les dans le chat, après avoir appuyé sur <strong>T</strong>.
@@ -465,11 +472,11 @@
           <h3>Aide et signalement</h3>
           <ul class="services">
             <li>
-              <strong><code>/trigger aide</code></strong>
+              <strong class="command"><code>/trigger aide</code></strong>
               <span>Rouvre le guide français cliquable en jeu, dans tous les mondes.</span>
             </li>
             <li>
-              <strong><code>/helpop &lt;message&gt;</code></strong>
+              <strong class="command"><code>/helpop &lt;message&gt;</code></strong>
               <span>Envoie une demande d’aide ou un signalement à l’équipe de modération.</span>
             </li>
           </ul>
@@ -479,11 +486,11 @@
           <h3>Voyager</h3>
           <ul class="services">
             <li>
-              <strong><code>/mvtp farm_s1</code></strong>
+              <strong class="command"><code>/mvtp farm_s1</code></strong>
               <span>Depuis un lobby, aller dans la ferme.</span>
             </li>
             <li>
-              <strong><code>/mvtp community</code></strong>
+              <strong class="command"><code>/mvtp community</code></strong>
               <span>Depuis la ferme, revenir au lobby Communauté.</span>
             </li>
           </ul>
@@ -493,27 +500,27 @@
           <h3>Ville et parcelles</h3>
           <ul class="services">
             <li>
-              <strong><code>/town new</code></strong>
+              <strong class="command"><code>/town new</code></strong>
               <span>Fonde votre ville&nbsp;; vous en êtes le maire.</span>
             </li>
             <li>
-              <strong><code>/town add &lt;joueur&gt;</code></strong>
+              <strong class="command"><code>/town add &lt;joueur&gt;</code></strong>
               <span>Invite un joueur à rejoindre votre ville.</span>
             </li>
             <li>
-              <strong><code>/town spawn</code></strong>
+              <strong class="command"><code>/town spawn</code></strong>
               <span>Revenir au point de départ de votre ville.</span>
             </li>
             <li>
-              <strong><code>/town leave</code></strong>
+              <strong class="command"><code>/town leave</code></strong>
               <span>Quitter votre ville&nbsp;; vos parcelles et leur contenu reviennent à la ville.</span>
             </li>
             <li>
-              <strong><code>/plot claim</code></strong>
+              <strong class="command"><code>/plot claim</code></strong>
               <span>Réclamer une parcelle libre dans votre ville.</span>
             </li>
             <li>
-              <strong><code>/plot toggle pvp on|off</code></strong>
+              <strong class="command"><code>/plot toggle pvp on|off</code></strong>
               <span>Activer ou désactiver le PvP sur votre parcelle, dans la ferme.</span>
             </li>
           </ul>
@@ -523,11 +530,11 @@
           <h3>Boîte aux lettres</h3>
           <ul class="services">
             <li>
-              <strong><code>/mb send package</code></strong>
+              <strong class="command"><code>/mb send package</code></strong>
               <span>Dans la ferme uniquement&nbsp;: envoyer un colis à vous-même.</span>
             </li>
             <li>
-              <strong><code>/mb open</code></strong>
+              <strong class="command"><code>/mb open</code></strong>
               <span>Dans un lobby uniquement&nbsp;: ouvrir votre boîte aux lettres.</span>
             </li>
           </ul>
@@ -537,47 +544,48 @@
           <h3>Chat et équipes</h3>
           <ul class="services">
             <li>
-              <strong><code>/c list</code></strong>
+              <strong class="command"><code>/c list</code></strong>
               <span>Afficher les canaux de chat disponibles dans votre monde.</span>
             </li>
             <li>
-              <strong><code>/c &lt;canal&gt;</code></strong>
+              <strong class="command"><code>/c &lt;canal&gt;</code></strong>
               <span>Changer de canal de chat actif.</span>
             </li>
             <li>
-              <strong><code>/msg &lt;joueur&gt; &lt;message&gt;</code></strong>
+              <strong class="command"><code>/msg &lt;joueur&gt; &lt;message&gt;</code></strong>
               <span>Envoyer un message privé à un joueur.</span>
             </li>
             <li>
-              <strong><code>/r &lt;message&gt;</code></strong>
+              <strong class="command"><code>/r &lt;message&gt;</code></strong>
               <span>Répondre au dernier message privé reçu.</span>
             </li>
             <li>
-              <strong><code>/ignore &lt;joueur&gt;</code></strong>
+              <strong class="command"><code>/ignore &lt;joueur&gt;</code></strong>
               <span>Bloquer les messages d’un joueur.</span>
             </li>
             <li>
-              <strong><code>/team</code></strong>
+              <strong class="command"><code>/team</code></strong>
               <span>Ouvrir le menu d’équipe.</span>
             </li>
             <li>
-              <strong><code>/tc &lt;message&gt;</code></strong>
+              <strong class="command"><code>/tc &lt;message&gt;</code></strong>
               <span>Parler dans le chat de votre équipe (alias <code>/tchat</code>).</span>
             </li>
             <li>
-              <strong><code>/vchat &lt;message&gt;</code></strong>
+              <strong class="command"><code>/vchat &lt;message&gt;</code></strong>
               <span>Parler à votre ville.</span>
             </li>
             <li>
-              <strong><code>/nchat &lt;message&gt;</code></strong>
+              <strong class="command"><code>/nchat &lt;message&gt;</code></strong>
               <span>Parler à votre nation.</span>
             </li>
           </ul>
         </div>
-      </section>
+              <p class="back-to-top"><a href="#sommaire">Retour au sommaire</a></p>
+</section>
 
       <section class="section" aria-labelledby="faq">
-        <h2 class="section__title" id="faq">Questions fréquentes</h2>
+        <h2 class="section__title" id="faq" tabindex="-1">Questions fréquentes</h2>
         <ul class="services">
           <li>
             <strong>Comment rejoindre le serveur&#8239;?</strong>
@@ -587,7 +595,7 @@
                 href="https://discord.gg/rzW36hah5x"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Discord Ashulab</a
+                >Discord Ashulab<span class="visually-hidden"> (nouvelle fenêtre)</span></a
               >
               avec votre nom de joueur Minecraft Java exact, puis attendez la confirmation
               d’un administrateur. Le serveur utilise l’adresse
@@ -653,13 +661,14 @@
                 href="https://discord.gg/rzW36hah5x"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Discord Ashulab</a
+                >Discord Ashulab<span class="visually-hidden"> (nouvelle fenêtre)</span></a
               >, vous pouvez aussi écrire dans le salon de signalement ou d’appel indiqué
               par l’équipe.
             </span>
           </li>
         </ul>
-      </section>
+              <p class="back-to-top"><a href="#sommaire">Retour au sommaire</a></p>
+</section>
 
       <section class="section" aria-labelledby="pour-aller-plus-loin">
         <h2 class="section__title" id="pour-aller-plus-loin">Pour aller plus loin</h2>
@@ -679,6 +688,7 @@
       <div class="site-footer__inner">
         <a href="mailto:ashuvidz@gmail.com">ashuvidz@gmail.com</a>
         <span>© 2026 AshuVidz</span>
+        <span>Mis à jour le 17 décembre 2026</span>
         <nav class="site-footer__nav" aria-label="Minecraft">
           <a href="/minecraft/">Minecraft</a>
           <a href="/minecraft/premiers-pas/">Premiers pas</a>
