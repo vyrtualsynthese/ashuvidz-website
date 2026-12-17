@@ -2,7 +2,7 @@
 
 The static signpost of [ashuvidz.com](https://ashuvidz.com): hand-written HTML and CSS, no build
 step, no framework. It sends visitors to the YouTube channel, Twitch and the Discord, and carries
-two inner pages. Every page exists twice, in French and in English.
+three inner pages. Every page exists twice, in French and in English.
 
 The site is served by the nginx chart in the homelab repository
 (`cluster/helm/ashuvidz-website`, <https://github.com/vyrtualsynthese/homelab>), which clones the
@@ -49,18 +49,21 @@ sidecar has not run yet or failed; check `kubectl logs` on the `ashuvidz` deploy
 | `index.html` | The French home page: the promise and the three destinations. |
 | `moi/index.html` | The French about page: who is behind the channel, and every profile. |
 | `partenaires/index.html` | The French partners page: paid formats, audience figures, clients. |
-| `en/index.html`, `en/about/index.html`, `en/partners/index.html` | The same three pages in English. |
+| `minecraft/index.html` | The French Minecraft page: address, whitelist access, rules and optional modpack. |
+| `en/index.html`, `en/about/index.html`, `en/partners/index.html`, `en/minecraft/index.html` | The same four pages in English. |
+| `assets/minecraft/` | The optional Prism modpack, downloadable from the Minecraft page. |
 | `assets/site.css` | The one stylesheet: palette, type, header, hero, inner pages. |
 | `assets/fonts/` | Anton and IBM Plex Mono as WOFF2, each with its SIL Open Font License. |
 | `assets/` | Hero background, logo, social preview, favicon artwork. |
 | `favicon.ico` | Browser tab icon, generated from the logo. |
 | `scripts/check_site.py` | The pre-merge check described under Quick start. |
 | `tests/` | The checker's own tests and their fixture trees. Not part of the site. |
-| `robots.txt`, `sitemap.xml` | Crawler rules and the six-URL sitemap. |
+| `robots.txt`, `sitemap.xml` | Crawler rules and the eight-URL sitemap. |
 | `404.html` | Not-found page, bilingual and `noindex`. The homelab chart must map it with `error_page` before nginx serves it. |
 
-French is the default language and lives at the root: `/`, `/moi/`, `/partenaires/`. English is a
-mirror under `/en/` with translated slugs: `/en/`, `/en/about/`, `/en/partners/`. Each page carries
+French is the default language and lives at the root: `/`, `/moi/`, `/partenaires/`, `/minecraft/`.
+English is a mirror under `/en/` with translated slugs: `/en/`, `/en/about/`, `/en/partners/`,
+`/en/minecraft/`. Each page carries
 a language switch, a canonical URL and three `hreflang` links that point at its twin and back.
 Adding a page means writing both halves in the same commit, or the checker fails.
 
