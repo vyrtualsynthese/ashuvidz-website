@@ -100,6 +100,16 @@ class CheckSiteTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("PARITY", result.stdout)
 
+    def test_shared_chrome_matches_between_pages(self):
+        result = self.run_check("chrome")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.strip(), "")
+
+    def test_header_drift_between_pages(self):
+        result = self.run_check("broken-chrome")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("CHROME", result.stdout)
+
     def test_french_only_link_on_english_page_needs_lang_and_cue(self):
         result = self.run_check("broken-lang-cue")
         self.assertEqual(result.returncode, 1)

@@ -19,12 +19,16 @@
 }
 
 :root {
+  /* The five site-design colours, plus the brand's night paint. The site
+     keeps its own stylesheet (site.css predates the baseline), but the colour
+     names and values come from the baseline so the two cannot drift. */
   --void: #0a0f1e;
-  --ink: #05070f;
   --night: #141b2e;
   --paper: #f4efe6;
-  --muted: #8c97b0;
-  --coral: #f2545b;
+  --muted: #a3abbc;
+  --accent: #f2545b;
+  --hairline: rgba(244, 239, 230, 0.16);
+  --coral: var(--accent);
 
   --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
@@ -195,7 +199,7 @@ a {
   gap: 0.15rem;
   margin: 0;
   padding-left: clamp(0.9rem, 2vw, 1.6rem);
-  border-left: 1px solid rgba(244, 239, 230, 0.16);
+  border-left: 1px solid var(--hairline);
 }
 
 /* Keep each language link at least 24px wide without widening the gap. */
@@ -346,6 +350,25 @@ a {
   text-decoration-color: var(--coral);
 }
 
+/* Home destinations: the three doors below the hero, on the same ground as
+   the rest of the page. */
+
+.destinations {
+  padding: 3rem var(--gutter) 3.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.destinations__inner {
+  max-width: var(--max);
+  margin-inline: auto;
+}
+
+.destinations .hub-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1.25rem;
+  margin-top: 0;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -379,8 +402,8 @@ a {
 }
 
 .btn--primary:hover {
-  background: #ff6b72;
-  border-color: #ff6b72;
+  background: var(--paper);
+  border-color: var(--paper);
 }
 
 /* natural-interactions: a lift on hover and a press on click, but only where
@@ -455,8 +478,11 @@ a {
 }
 
 .hub-card {
-  padding-left: 1rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--hairline);
   border-left: 2px solid var(--coral);
+  border-radius: 12px;
+  background: var(--night);
 }
 
 .hub-card h3 {
@@ -554,6 +580,12 @@ a {
 }
 
 @media (max-width: 380px) {
+  /* Below 380 px a 1rem gutter still costs 32px of a 320px screen; 0.75rem
+     keeps body text near 30 characters a line. */
+  :root {
+    --gutter: 0.75rem;
+  }
+
   /* At 320 px the four links pair into a deliberate 2 × 2 nav grid instead of
      leaving "Minecraft" orphaned alone on the second line. */
   .site-nav {
@@ -598,9 +630,15 @@ a {
 }
 
 .section {
-  margin-top: 2.5rem;
+  margin-top: 3rem;
   padding-top: 1.6rem;
   border-top: 1px solid rgba(244, 239, 230, 0.14);
+}
+
+/* Anchor targets keep their heading clear of the viewport edge when the TOC
+   jumps to them. */
+.section [id] {
+  scroll-margin-top: 1.5rem;
 }
 
 .section__title {
@@ -677,6 +715,14 @@ a {
   letter-spacing: 0.04em;
 }
 
+/* Lists of labels and descriptions share the paragraph measure, so prose in a
+   list never runs the full width of a wide screen. */
+.services,
+.steps,
+.client-list {
+  max-width: 62ch;
+}
+
 .services {
   display: grid;
   gap: 1rem;
@@ -716,16 +762,71 @@ a {
   font-size: 0.95em;
 }
 
+/* Numbered steps are cards: each one is a bounded block with its step number
+   in the left margin, so a long list reads as a sequence of stops. */
 .steps {
+  counter-reset: step;
   display: grid;
-  gap: 1.6rem;
+  gap: 1.25rem;
   margin: 1.5rem 0 0;
-  padding-left: 1.5rem;
+  padding-left: 0;
+  list-style: none;
 }
 
-.steps li::marker {
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding: 1.35rem 1.5rem 1.1rem 3.5rem;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+}
+
+.steps > li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  top: 1.45rem;
+  left: 1.35rem;
   font-family: var(--font-mono);
-  color: var(--muted);
+  font-size: var(--size-label);
+  letter-spacing: 0.06em;
+  color: var(--coral);
+}
+
+.steps .facts {
+  padding: 1.15rem 1.25rem;
+  gap: 1rem 1.25rem;
+}
+
+/* The full guide gets a sticky directory on wide screens: the list stays in
+   view beside the text instead of scrolling away at the top of a 2,000-word
+   page. Below the breakpoint the directory is an ordinary section. */
+@media (min-width: 980px) {
+  .guide-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .page-toc {
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .page-toc .toc {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.15rem;
+  }
+
+  .page-toc .toc a {
+    color: var(--muted);
+  }
+
+  .page-toc .toc a:hover {
+    color: var(--paper);
+    text-decoration-color: var(--paper);
+  }
 }
 
 .steps .section__title {
@@ -846,6 +947,34 @@ a {
 }
 
 @media (max-width: 480px) {
+  /* A phone is too narrow for a 20px gutter: reclaim 4px a side so body text
+     keeps a comfortable measure (about 36-40 characters) at 320 and 390 px. */
+  :root {
+    --gutter: 1rem;
+  }
+
+  /* The coral rule and its padding cost 18px of text width; tighten both so a
+     list item describes at the same measure as a paragraph. */
+  .services li {
+    padding-left: 0.75rem;
+  }
+
+  .services strong.command code {
+    padding-inline: 0.5rem;
+  }
+
+  /* On a phone the step number sits above its heading instead of in a left
+     margin: a 40px margin would squeeze the card text to 25 characters a line. */
+  .steps > li {
+    padding: 1rem 1rem 0.9rem;
+  }
+
+  .steps > li::before {
+    position: static;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
   /* Keep the five audience figures in two columns on a phone instead of one
      tall stack; the tracks can shrink so "25 à 44" never overflows. */
   .facts {
