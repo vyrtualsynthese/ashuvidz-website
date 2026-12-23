@@ -288,3 +288,27 @@ Two things sit outside this repository and outside this plan:
 - The English wording beyond the fixed strings above.
 - The paragraphs of the about page and the partners page, within the voice rules.
 - The implementation of the check and the wording of its messages.
+
+## Amendment: 2026-12-23 audit pass
+
+The audit found zero accessibility or link errors and two composition gaps; this section records
+what changed, within the same palette, type and no-build rules.
+
+- **Home.** A « Par où commencer » / “Where to start” strip was added below the hero and before
+  the footer. It has three cards linking to Moi / About, Partenaires / Partners and Minecraft; the
+  English card marks the French-only Minecraft link with `lang="fr"` and `(FR)`. The hero and its
+  fixed strings are unchanged.
+- **Inner pages.** Numbered steps on `/minecraft/premiers-pas/` are hairlines-and-night cards with
+  their step number in the left margin. `/minecraft/guide/` gets a sticky directory on screens
+  from 980 px wide; below that it is an ordinary « Sommaire » section. Lists of labels and
+  descriptions share the 62-character measure.
+- **Phone measure.** The page gutter drops to 1 rem at 480 px and narrower, and list cards lose
+  some left padding, so 320 px and 390 px keep the body text at a readable width.
+- **Colour vocabulary.** `assets/site.css` keeps its own stylesheet (the site-design baseline's
+  exception for a page that already has one) and now uses the baseline values and names for the
+  five colours: `--void`, `--paper`, `--accent` (aliased as `--coral`), `--muted` and
+  `--hairline`; the hover tint on the primary button is `--paper`.
+- **Chrome check.** `scripts/check_site.py` now compares each language's header and footer
+  across its pages, requires one `aria-current="page"` link on the page's own nav entry, and
+  checks that the language switch points at the twin (or shows only the current language on a
+  French-only page). The footer's « Mis à jour le … » stamp is the one allowed per-page difference.

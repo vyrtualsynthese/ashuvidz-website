@@ -102,12 +102,25 @@ class PageParser(HTMLParser):
         self.texts.append((self._heading, data))
 
 
+def _element(source: str, tag: str) -> str:
+    match = re.search(rf"<{tag}\b[^>]*>.*?</{tag}>", source, re.S | re.I)
+    return match.group(0) if match else ""
+
+
 class Page:
     def __init__(self, root: Path, path: Path) -> None:
         self.path = path
         self.rel = path.relative_to(root).as_posix()
         parser = PageParser()
-        parser.feed(path.read_text(encoding="utf-8"))
+        source = path.read_text(encoding="utf-8")
+        parser.feed(source)
+        self.route = (
+            "/" + self.rel[: -len("index.html")]
+            if self.rel.endswith("index.html")
+            else "/" + self.rel
+        )
+        self.header = _element(source, "header")
+        self.footer = _element(source, "footer")
         self.lang = parser.lang
         self.title = parser.title.strip()
         self.metas = parser.metas
@@ -354,6 +367,68 @@ def check_sitemap(root: Path, pages: list[Page], problems: list[str]) -> None:
             problems.append(f"{page.rel}: SITEMAP: listed {count} times, expected 1")
 
 
+def _header_shape(html: str) -> str:
+    shape = re.sub(r"\s+", " ", html).strip()
+    shape = re.sub(r'\s+aria-current="page"(?=[\s>])', "", shape)
+    return re.sub(
+        r'(<nav class="lang-switch"[^>]*>).*?(</nav>)', r"\1…\2", shape, flags=re.S
+    )
+
+
+def _footer_shape(html: str) -> str:
+    shape = re.sub(r"\s+", " ", html).strip()
+    shape = re.sub(r"<span>Mis à jour le [^<]*</span>", "", shape)
+    return re.sub(r"\s+", " ", shape).strip()
+
+
+def check_chrome(pages: list[Page], problems: list[str]) -> None:
+    headers: dict[str, tuple[str, str]] = {}
+    footers: dict[str, tuple[str, str]] = {}
+    for page in pages:
+        if '<nav class="site-nav"' not in page.header:
+            continue
+        own = primary_lang(page.lang)
+        header = _header_shape(page.header)
+        if own in headers and headers[own][0] != header:
+            problems.append(
+                f"{page.rel}: CHROME: header differs from {headers[own][1]}"
+            )
+        headers.setdefault(own, (header, page.rel))
+        footer = _footer_shape(page.footer)
+        if own in footers and footers[own][0] != footer:
+            problems.append(
+                f"{page.rel}: CHROME: footer differs from {footers[own][1]}"
+            )
+        footers.setdefault(own, (footer, page.rel))
+        current = re.findall(r'<a href="([^"]*)"[^>]*aria-current="page"', page.header)
+        if len(current) != 1:
+            problems.append(
+                f"{page.rel}: CHROME: {len(current)} nav links marked aria-current, expected 1"
+            )
+        elif not page.route.startswith(current[0]):
+            problems.append(
+                f"{page.rel}: CHROME: aria-current is on {current[0]}, not on the page's nav entry"
+            )
+        if f'<span class="lang-switch__current" lang="{own}">' not in page.header:
+            problems.append(
+                f"{page.rel}: CHROME: language switch does not mark {own} as current"
+            )
+        other = "en" if own == "fr" else "fr"
+        twin = page.alternates.get(other, "")
+        switches = re.findall(
+            r'<a href="([^"]*)" hreflang="([^"]*)" lang="([^"]*)">', page.header
+        )
+        if twin:
+            if switches != [(urlparse(twin).path, other, other)]:
+                problems.append(
+                    f"{page.rel}: CHROME: language switch does not link the {other} twin"
+                )
+        elif switches:
+            problems.append(
+                f"{page.rel}: CHROME: language switch links a twin that does not exist"
+            )
+
+
 def check_site(root: Path) -> list[str]:
     paths: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root):
@@ -373,6 +448,7 @@ def check_site(root: Path) -> list[str]:
         check_external_rel(page, problems)
         check_french_only_links(page, problems)
     check_hreflang(pages, by_canonical, problems)
+    check_chrome(pages, problems)
     check_parity(pages, by_canonical, problems)
     check_sitemap(root, pages, problems)
     return problems

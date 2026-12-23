@@ -28,7 +28,8 @@ python3 -m unittest discover -s tests
 The checker needs nothing but the Python standard library. It reads every page and reports broken
 internal links, empty `href`, missing head metadata, a broken French/English twin, hreflang that
 does not point back, twin pages whose internal destinations differ, a page missing from the
-sitemap, French typography slips, external links without the right `rel` or a new-window cue, and
+sitemap, French typography slips, a header, footer or language switch that drifts from its
+language's other pages, external links without the right `rel` or a new-window cue, and
 French-only Minecraft links on an English page without `lang="fr"` and a `(FR)` cue. It prints one
 line per problem and exits non-zero when there is any.
 

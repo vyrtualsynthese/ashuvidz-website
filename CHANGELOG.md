@@ -8,6 +8,18 @@ All notable changes to this repository are documented here. The format follows
 
 ### Changed
 
+- Audit pass (2026-12-23): the home page gains a three-card « Par où commencer » / “Where to start”
+  strip below the hero that links Moi, Partenaires and Minecraft (the English card keeping the
+  `(FR)` cue). Numbered Minecraft steps are bordered cards with their number in the left margin,
+  the guide's directory is a sticky sidebar from 980 px wide, and list descriptions share the
+  62-character measure.
+- The phone gutter drops to 1 rem at 480 px and narrower, so 320 px and 390 px keep a readable
+  measure. `assets/site.css` now uses the site-design baseline's values and names for the five
+  colours (`--void`, `--paper`, `--accent`/`--coral`, `--muted`, `--hairline`); the primary button
+  hover is `--paper`.
+- `scripts/check_site.py` checks the shared chrome: header and footer must match across each
+  language's pages (the « Mis à jour le … » footer stamp excepted), each page marks exactly its
+  own nav link with `aria-current="page"`, and the language switch targets the twin.
 - Mobile and accessibility refinements across the site: the header keeps its four links on one row
   at 320 px, mono labels have a 14 px floor, standalone links meet the 24 px touch target and
   inline prose links keep their padding without breaking paragraphs.
