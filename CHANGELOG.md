@@ -8,6 +8,9 @@ All notable changes to this repository are documented here. The format follows
 
 ### Changed
 
+- The Premiers pas page uses the guide's sticky step directory on desktop, with each numbered
+  step card laid out as a left rail (number and title) and a measured explanation column; the
+  Minecraft address figure gets the wider column so the host name stays on one line.
 - Audit pass (2026-12-23): the home page gains a three-card « Par où commencer » / “Where to start”
   strip below the hero that links Moi, Partenaires and Minecraft (the English card keeping the
   `(FR)` cue). Numbered Minecraft steps are bordered cards with their number in the left margin,
