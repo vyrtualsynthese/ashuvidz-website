@@ -1,5 +1,7 @@
+import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -12,6 +14,20 @@ class CheckSiteTest(unittest.TestCase):
     def run_check(self, name: str) -> subprocess.CompletedProcess:
         return subprocess.run(
             [sys.executable, str(SCRIPT), str(FIXTURES / name)],
+            capture_output=True,
+            text=True,
+        )
+
+    def copy_fixture(self, name: str) -> Path:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        destination = Path(temp.name) / name
+        shutil.copytree(FIXTURES / name, destination)
+        return destination
+
+    def run_check_dir(self, root: Path) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), str(root)],
             capture_output=True,
             text=True,
         )
@@ -114,6 +130,119 @@ class CheckSiteTest(unittest.TestCase):
         result = self.run_check("broken-lang-cue")
         self.assertEqual(result.returncode, 1)
         self.assertIn("LANG-CUE", result.stdout)
+
+    def test_image_without_dimensions_or_alt(self):
+        root = self.copy_fixture("good")
+        page = root / "index.html"
+        page.write_text(
+            page.read_text().replace(
+                '<img src="/assets/og.png" alt="" width="1" height="1">',
+                '<img src="/assets/og.png">',
+            )
+        )
+        result = self.run_check_dir(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("IMG-ATTRS", result.stdout)
+
+    def test_external_asset_host(self):
+        root = self.copy_fixture("good")
+        page = root / "index.html"
+        page.write_text(
+            page.read_text().replace(
+                'src="/assets/og.png"', 'src="https://cdn.example.test/og.png"'
+            )
+        )
+        result = self.run_check_dir(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("EXTERNAL-ASSET", result.stdout)
+
+    def test_external_asset_in_stylesheet(self):
+        root = self.copy_fixture("good")
+        assets = root / "assets"
+        assets.mkdir(exist_ok=True)
+        (assets / "site.css").write_text(
+            'body { background: url("https://cdn.example.test/plate.webp"); }'
+        )
+        result = self.run_check_dir(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("EXTERNAL-ASSET", result.stdout)
+
+    def test_skip_link_missing_on_page_with_main(self):
+        root = self.copy_fixture("chrome")
+        page = root / "index.html"
+        page.write_text(
+            page.read_text().replace(
+                '<a class="skip-link" href="#main">Aller au contenu</a>\n', ""
+            )
+        )
+        result = self.run_check_dir(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("SKIP-LINK", result.stdout)
+
+    def test_skip_link_target_missing(self):
+        root = self.copy_fixture("chrome")
+        page = root / "index.html"
+        page.write_text(page.read_text().replace('href="#main"', 'href="#absent"'))
+        result = self.run_check_dir(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("SKIP-LINK", result.stdout)
+
+    def test_motion_outside_reduced_motion_guard(self):
+        root = self.copy_fixture("good")
+        assets = root / "assets"
+        assets.mkdir(exist_ok=True)
+        (assets / "site.css").write_text(
+            "html { scroll-behavior: smooth; }\n.hero { animation: rise 0.4s both; }\n"
+        )
+        result = self.run_check_dir(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("MOTION", result.stdout)
+
+    def test_motion_inside_reduced_motion_guard_passes(self):
+        root = self.copy_fixture("good")
+        assets = root / "assets"
+        assets.mkdir(exist_ok=True)
+        (assets / "site.css").write_text(
+            "@media (prefers-reduced-motion: no-preference) {\n"
+            "  html { scroll-behavior: smooth; }\n"
+            "  .hero { animation: rise 0.4s both; }\n"
+            "}\n"
+        )
+        result = self.run_check_dir(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_minecraft_stamp_mismatch(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        stamps = {"": "26 décembre 2026", "premiers-pas/": "26 décembre 2026", "guide/": "17 décembre 2026"}
+        urls = []
+        for slug, stamp in stamps.items():
+            path = root / "minecraft" / slug / "index.html"
+            path.parent.mkdir(parents=True)
+            url = f"https://example.test/minecraft/{slug}"
+            urls.append(url)
+            path.write_text(
+                '<!doctype html>\n<html lang="fr"><head><meta charset="utf-8">'
+                "<title>Test</title>"
+                '<meta name="description" content="Page de test.">'
+                f'<link rel="canonical" href="{url}">'
+                '<meta property="og:title" content="Test">'
+                '<meta property="og:description" content="Page de test.">'
+                '<meta property="og:image" content="https://example.test/assets/og.png">'
+                f'<meta property="og:url" content="{url}">'
+                "</head><body><h1>Test</h1>"
+                f'<p class="stamp">Mis à jour le {stamp}</p></body></html>\n'
+            )
+        (root / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"  <url><loc>{url}</loc></url>\n" for url in urls)
+            + "</urlset>\n"
+        )
+        result = self.run_check_dir(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("MINECRAFT-STAMP", result.stdout)
 
 
 if __name__ == "__main__":

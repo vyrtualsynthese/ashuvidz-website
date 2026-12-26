@@ -69,7 +69,7 @@
 
     <main id="contenu" class="page page--guide">
       <h1>Guide complet du serveur Minecraft</h1>
-      <p class="stamp">Mis à jour le 17 décembre 2026</p>
+      <p class="stamp">Mis à jour le 26 décembre 2026</p>
       <p>
         Ce guide rassemble toutes les informations utiles pour jouer sur Ashulab&nbsp;:
         les mondes et les déplacements, les règles, les villes et parcelles, la mort et
@@ -105,7 +105,7 @@
           Le serveur tourne sous Minecraft Java 26.3 avec Paper 26.3, en mode en ligne
           avec un compte Microsoft officiel. L’adresse est
           <code>minecraft.ashuvidz.com</code>, port <code>25565</code>. L’accès est sur
-          liste blanche&nbsp;: demandez-le sur le
+          liste blanche (la liste des comptes autorisés)&nbsp;: demandez-le sur le
           <a
             href="https://discord.gg/rzW36hah5x"
             target="_blank"
@@ -113,7 +113,9 @@
             >Discord Ashulab<span class="visually-hidden"> (nouvelle fenêtre)</span></a
           >
           avec votre nom de joueur Minecraft Java exact. Un administrateur vous ajoute à
-          la liste blanche et vous attribue un groupe (ami, VIP, viewer ou admin).
+          la liste blanche et vous attribue un groupe (ami, VIP, viewer ou admin). Chaque
+          joueur utilise son propre compte Microsoft&nbsp;: ne prêtez ni ne partagez le
+          vôtre.
         </p>
         <ul class="services">
           <li>
@@ -167,6 +169,13 @@
               <strong class="command"><code>/mvtp community</code></strong>
               <span>Depuis la ferme, revenir au lobby Communauté.</span>
             </li>
+            <li>
+              <strong>Lobbies Amis et VIP</strong>
+              <span>
+                Réservés aux groupes du même nom. Si vous en faites partie, un
+                administrateur vous indique le monde à viser avec <code>/mvtp</code>.
+              </span>
+            </li>
           </ul>
         </div>
         <p class="note">
@@ -192,17 +201,18 @@
             <span>
               PvP autorisé dans la nature&nbsp;; les parcelles sont protégées et leur
               propriétaire peut activer ou désactiver le PvP dessus. La nature est ouverte
-              au minage et à la construction. À la mort, tout l’inventaire reste dans une
-              tombe privée et la moitié de l’expérience est perdue.
+              au minage et à la construction, mais rien n’y est protégé. À la mort, tout
+              l’inventaire reste dans une tombe privée et la moitié de l’expérience est
+              perdue.
             </span>
           </li>
           <li>
             <strong>Constructions</strong>
             <span>
-              Construisez uniquement dans les parcelles de votre ville. Les parcelles
-              protègent les constructions, les coffres et les interrupteurs&nbsp;; les
-              blocs rares et les belles constructions doivent rester dans des parcelles,
-              jamais dans la nature non protégée.
+              Dans les lobbies, construisez uniquement dans les parcelles réclamées de
+              votre ville&nbsp;: les parcelles protègent les constructions, les coffres et
+              les interrupteurs. Dans la ferme, la nature est ouverte à la construction,
+              mais gardez les blocs rares et les belles constructions dans des parcelles.
             </span>
           </li>
           <li>
@@ -214,20 +224,44 @@
             </span>
           </li>
           <li>
+            <strong>Compte et fair-play</strong>
+            <span>
+              Chaque joueur se connecte avec son propre compte Microsoft&nbsp;: ne partagez
+              pas votre compte. Les triches, les logiciels tricheurs, l’exploitation d’un
+              bug et l’usurpation d’identité sont interdits&nbsp;; signalez un bug ou un
+              abus avec <code>/helpop</code> ou sur le Discord.
+            </span>
+          </li>
+          <li>
             <strong>Économie et guerre</strong>
             <span>
-              Il n’y a ni économie, ni impôts, ni guerre. Les réclamations ne peuvent pas
-              être prises par un autre joueur&nbsp;: vous ne pouvez pas voler la ville ou
-              la parcelle de quelqu’un d’autre.
+              Il n’y a ni économie, ni impôts, ni mécanique de guerre&nbsp;: aucune ville
+              ne peut en déclarer une autre, et les nations ne sont que des canaux de
+              discussion. Le PvP reste autorisé dans la nature de la ferme, selon la règle
+              Ferme. Les réclamations ne peuvent pas être prises par un autre joueur&nbsp;;
+              seule exception, une parcelle abandonnée peut être réclamée de nouveau
+              pendant sa remise en état.
             </span>
           </li>
           <li>
             <strong>Respect et modération</strong>
             <span>
-              Les messages haineux, le harcèlement, les liens hors liste blanche et les
-              mots interdits sont filtrés sur les canaux de chat. Un modérateur peut
-              appliquer la sanction la plus juste pour arrêter un comportement&nbsp;; un
-              joueur sanctionné peut faire appel auprès d’un second membre de l’équipe.
+              Les messages haineux, le harcèlement, les insultes, le spam, la diffusion
+              d’informations personnelles, les liens hors liste blanche (la liste des liens
+              autorisés, distincte de la liste blanche d’accès) et les mots interdits sont
+              filtrés ou sanctionnés sur les canaux de chat. Un modérateur applique la
+              sanction la plus juste et proportionnée pour arrêter un comportement&nbsp;;
+              un joueur sanctionné peut faire appel auprès d’un second membre de l’équipe,
+              par <code>/helpop</code> ou via le salon de signalement du Discord.
+            </span>
+          </li>
+          <li>
+            <strong>Mods</strong>
+            <span>
+              Le serveur se joue entièrement sans mod. Les mods client optionnels
+              (confort, performance, accessibilité) sont acceptés, et le modpack Ashulab
+              reste facultatif. Aucun mod n’est imposé&nbsp;; si un mod précis devenait un
+              jour nécessaire, ce ne serait que sur décision écrite de l’opérateur.
             </span>
           </li>
         </ul>
@@ -240,8 +274,8 @@
           Une ville est un ensemble de parcelles protégées. Une parcelle couvre un carré
           de 16×16 blocs sur toute la hauteur du monde. Chaque joueur peut fonder sa propre
           ville&nbsp;; rejoindre la ville d’un autre joueur est volontaire. La taille de la
-          ville augmente avec le nombre d’habitants&nbsp;: les paliers sont à 1, 3, 6, 10,
-          15 et 21 habitants, puis 28.
+          ville augmente par paliers selon le nombre d’habitants&nbsp;: 1, 3, 6, 10, 15,
+          21, puis 28 habitants au dernier palier.
         </p>
         <ul class="services">
           <li>
@@ -259,7 +293,8 @@
               Une parcelle abandonnée revient lentement à son état d’origine, pas
               instantanément. Les blocs précieux et les coffres disparaissent avec elle au
               lieu de tomber au sol. Une parcelle peut être réclamée de nouveau pendant
-              cette remise en état.
+              cette remise en état&nbsp;: c’est la seule exception à l’interdiction de
+              prendre la parcelle d’un autre joueur.
             </span>
           </li>
           <li>
@@ -290,6 +325,10 @@
               <span>Quitte votre ville&nbsp;; vos parcelles et leur contenu reviennent à la ville.</span>
             </li>
             <li>
+              <strong class="command"><code>/town set mayor &lt;joueur&gt;</code></strong>
+              <span>Transmet la mairie à un habitant&nbsp;; à faire avant de quitter la ville.</span>
+            </li>
+            <li>
               <strong class="command"><code>/plot claim</code></strong>
               <span>Réclame une parcelle libre dans votre ville.</span>
             </li>
@@ -299,10 +338,6 @@
             </li>
           </ul>
         </div>
-        <p class="note">
-          Si le maire quitte sa ville, il transfère la ville à un habitant avec
-          <code>/town set mayor</code> avant de partir.
-        </p>
               <p class="back-to-top"><a href="#sommaire">Retour au sommaire</a></p>
 </section>
 
@@ -415,8 +450,8 @@
           joueurs à moins de 100 blocs dans le même monde. Chaque monde a aussi son canal
           <code>monde_&lt;id&gt;</code> (les messages restent dans ce monde) et le canal
           <code>global</code> est disponible. Un délai de 3 secondes, le blocage des
-          répétitions, des liens hors liste blanche et des mots interdits s’appliquent sur
-          ces canaux.
+          répétitions, des liens hors liste blanche (des liens autorisés) et des mots
+          interdits s’appliquent sur ces canaux.
         </p>
         <ul class="services">
           <li>
@@ -495,6 +530,13 @@
               <strong class="command"><code>/mvtp community</code></strong>
               <span>Depuis la ferme, revenir au lobby Communauté.</span>
             </li>
+            <li>
+              <strong>Lobbies Amis et VIP</strong>
+              <span>
+                Réservés aux groupes du même nom&nbsp;; demandez à un administrateur le
+                monde à viser avec <code>/mvtp</code> si vous en faites partie.
+              </span>
+            </li>
           </ul>
         </div>
 
@@ -516,6 +558,10 @@
             <li>
               <strong class="command"><code>/town leave</code></strong>
               <span>Quitter votre ville&nbsp;; vos parcelles et leur contenu reviennent à la ville.</span>
+            </li>
+            <li>
+              <strong class="command"><code>/town set mayor &lt;joueur&gt;</code></strong>
+              <span>Transmettre la mairie à un habitant avant de quitter la ville.</span>
             </li>
             <li>
               <strong class="command"><code>/plot claim</code></strong>
@@ -592,7 +638,7 @@
           <li>
             <strong>Comment rejoindre le serveur&#8239;?</strong>
             <span>
-              Demandez la liste blanche sur le
+              Demandez la liste blanche (celle des comptes autorisés) sur le
               <a
                 href="https://discord.gg/rzW36hah5x"
                 target="_blank"
@@ -608,19 +654,29 @@
           <li>
             <strong>Faut-il installer des mods&#8239;?</strong>
             <span>
-              Aucun mod n’est requis&nbsp;: le serveur est entièrement jouable sur un
-              client vanilla. Les mods côté client optionnels (performance, confort,
-              accessibilité) sont acceptés. Un mod ou un modpack précis ne devient requis
-              que sur une dérogation écrite de l’opérateur.
+              Non&nbsp;: le serveur se joue entièrement sur un client vanilla. Les mods
+              client optionnels (performance, confort, accessibilité) sont acceptés, et le
+              modpack Ashulab reste facultatif. Aucun mod n’est imposé&nbsp;; si un mod
+              précis devenait un jour nécessaire, ce ne serait que sur décision écrite de
+              l’opérateur.
             </span>
           </li>
           <li>
             <strong>Y a-t-il une économie ou de la guerre&#8239;?</strong>
             <span>
-              Non. Il n’y a ni économie, ni impôts, ni guerre, et les réclamations ne
-              peuvent pas être prises par un autre joueur. Le serveur est en bêta et
-              ouvert sur liste blanche&nbsp;; l’ouverture au public reste une décision
-              ultérieure de l’opérateur.
+              Non. Il n’y a ni économie, ni impôts, ni mécanique de guerre&nbsp;: les
+              nations ne sont que des canaux de discussion, et le PvP reste limité à la
+              nature de la ferme. Les réclamations ne peuvent pas être prises par un autre
+              joueur, sauf une parcelle abandonnée pendant sa remise en état. Le serveur
+              est en bêta et ouvert sur liste blanche (la liste des comptes autorisés)&nbsp;;
+              l’ouverture au public reste une décision ultérieure de l’opérateur.
+            </span>
+          </li>
+          <li>
+            <strong>Puis-je prêter mon compte à un ami&#8239;?</strong>
+            <span>
+              Non. Chaque joueur se connecte avec son propre compte Microsoft&nbsp;: ne
+              partagez pas votre compte, même avec un proche.
             </span>
           </li>
           <li>
@@ -692,7 +748,7 @@
       <div class="site-footer__inner">
         <a href="mailto:ashuvidz@gmail.com">ashuvidz@gmail.com</a>
         <span>© 2026 AshuVidz</span>
-        <span>Mis à jour le 17 décembre 2026</span>
+        <span>Mis à jour le 26 décembre 2026</span>
         <nav class="site-footer__nav" aria-label="Minecraft">
           <a href="/minecraft/">Minecraft</a>
           <a href="/minecraft/premiers-pas/">Premiers pas</a>
