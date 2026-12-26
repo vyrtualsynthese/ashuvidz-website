@@ -27,7 +27,11 @@
   --paper: #f4efe6;
   --muted: #a3abbc;
   --accent: #f2545b;
+  /* Hairlines are the paper colour at three strengths: subtle (cards and the
+     footer), standard (section and command rules) and strong (buttons). */
+  --hairline-subtle: rgba(244, 239, 230, 0.1);
   --hairline: rgba(244, 239, 230, 0.16);
+  --hairline-strong: rgba(244, 239, 230, 0.3);
   --coral: var(--accent);
 
   --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
@@ -380,7 +384,7 @@ a {
   display: inline-block;
   padding: 0.65rem 1.15rem;
   border-radius: 999px;
-  border: 1px solid rgba(244, 239, 230, 0.3);
+  border: 1px solid var(--hairline-strong);
   color: var(--paper);
   font-size: 0.92em;
   font-weight: 600;
@@ -434,7 +438,7 @@ a {
 
 .site-footer {
   padding: 1rem var(--gutter);
-  border-top: 1px solid rgba(244, 239, 230, 0.12);
+  border-top: 1px solid var(--hairline-subtle);
 }
 
 .site-footer__inner {
@@ -632,7 +636,7 @@ a {
 .section {
   margin-top: 3rem;
   padding-top: 1.6rem;
-  border-top: 1px solid rgba(244, 239, 230, 0.14);
+  border-top: 1px solid var(--hairline);
 }
 
 /* Anchor targets keep their heading clear of the viewport edge when the TOC
@@ -751,7 +755,7 @@ a {
 .services strong.command code {
   display: block;
   padding: 0.4rem 0.75rem;
-  border: 1px solid rgba(244, 239, 230, 0.14);
+  border: 1px solid var(--hairline);
   font-size: 0.95em;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -874,7 +878,7 @@ a {
   gap: 1.25rem;
   margin: 1.4rem 0 0.8rem;
   padding: 1.5rem;
-  border: 1px solid rgba(244, 239, 230, 0.1);
+  border: 1px solid var(--hairline-subtle);
   border-radius: 12px;
   background: var(--night);
 }
@@ -1049,5 +1053,21 @@ a {
 
   .hero__copy {
     padding-top: max(22svh, 11rem);
+  }
+}
+
+/* Touch screens: keep small mono links and buttons at a 44px target, the
+   size a fingertip hits reliably, without changing the desktop rhythm. */
+@media (pointer: coarse) {
+  .site-nav a,
+  .lang-switch a,
+  .site-footer a,
+  .hub-card h3 a,
+  .page-toc a,
+  .back-to-top a,
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
   }
 }

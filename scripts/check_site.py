@@ -7,7 +7,8 @@ ROOT defaults to the repository root. Prints one line per problem as
 `<path>: <RULE>: <message>` and exits 1 when anything is wrong.
 
 Rules: LINK-INTERNAL, LINK-EMPTY, HEAD-REQUIRED, HREFLANG, PARITY, SITEMAP,
-FR-TYPO, EXTERNAL-REL, EXTERNAL-CUE, LANG-CUE. French typography follows
+FR-TYPO, EXTERNAL-REL, EXTERNAL-CUE, LANG-CUE, CHROME, EXTERNAL-ASSET,
+IMG-ATTRS, SKIP-LINK, MOTION, MINECRAFT-STAMP. French typography follows
 brand/production-guide.md: U+00A0 before `:` and `;`, U+202F before `!` and `?`,
 typographic apostrophe, no em or en dash, no full stop at the end of a heading.
 """
@@ -48,6 +49,8 @@ class PageParser(HTMLParser):
         self.metas: dict[str, str] = {}
         self.links: list[dict[str, str]] = []
         self.anchors: list[dict[str, str]] = []
+        self.images: list[dict[str, str]] = []
+        self.ids: set[str] = set()
         self.sources: list[str] = []
         self.h1_count = 0
         self.texts: list[tuple[str | None, str]] = []
@@ -58,6 +61,8 @@ class PageParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
+        if a.get("id"):
+            self.ids.add(a["id"])
         if tag == "html":
             self.lang = a.get("lang", "")
         elif tag == "title":
@@ -74,7 +79,11 @@ class PageParser(HTMLParser):
             a["text"] = ""
             self.anchors.append(a)
             self._anchor = len(self.anchors) - 1
-        elif tag in ("img", "script", "iframe", "source"):
+        elif tag == "img":
+            self.images.append(a)
+            if a.get("src"):
+                self.sources.append(a["src"])
+        elif tag in ("script", "iframe", "source"):
             if a.get("src"):
                 self.sources.append(a["src"])
         if tag in HEADINGS:
@@ -121,10 +130,13 @@ class Page:
         )
         self.header = _element(source, "header")
         self.footer = _element(source, "footer")
+        self.source = source
         self.lang = parser.lang
         self.title = parser.title.strip()
         self.metas = parser.metas
         self.anchors = parser.anchors
+        self.images = parser.images
+        self.ids = parser.ids
         self.sources = parser.sources
         self.h1_count = parser.h1_count
         self.texts = parser.texts
@@ -429,6 +441,111 @@ def check_chrome(pages: list[Page], problems: list[str]) -> None:
             )
 
 
+def check_external_assets(root: Path, pages: list[Page], problems: list[str]) -> None:
+    for page in pages:
+        for url in page.sources + page.asset_links:
+            if url.startswith(("http://", "https://", "//")):
+                problems.append(
+                    f"{page.rel}: EXTERNAL-ASSET: asset loaded from another host: {url}"
+                )
+    css_path = root / "assets" / "site.css"
+    if not css_path.exists():
+        return
+    css = re.sub(r"/\*.*?\*/", "", css_path.read_text(encoding="utf-8"), flags=re.S)
+    for url in re.findall(r"url\(\s*['\"]?([^'\"\s)]+)", css):
+        if url.startswith(("http://", "https://", "//")):
+            problems.append(
+                f"assets/site.css: EXTERNAL-ASSET: asset loaded from another host: {url}"
+            )
+
+
+def check_image_attrs(page: Page, problems: list[str]) -> None:
+    for image in page.images:
+        src = image.get("src", "(no src)")
+        if "alt" not in image:
+            problems.append(f"{page.rel}: IMG-ATTRS: img without alt in {src}")
+        for attr in ("width", "height"):
+            value = image.get(attr, "")
+            if not value.isdigit() or int(value) <= 0:
+                problems.append(
+                    f"{page.rel}: IMG-ATTRS: img without positive {attr} in {src}"
+                )
+
+
+def check_skip_link(page: Page, problems: list[str]) -> None:
+    if "<main" not in page.source:
+        return
+    skips = [
+        anchor
+        for anchor in page.anchors
+        if "skip-link" in anchor.get("class", "").split()
+    ]
+    if not skips:
+        problems.append(f"{page.rel}: SKIP-LINK: page with a main has no skip link")
+        return
+    anchor = skips[0]
+    href = anchor.get("href", "")
+    if not href.startswith("#") or href[1:] not in page.ids:
+        problems.append(
+            f"{page.rel}: SKIP-LINK: skip link target {href or '(empty)'} is not an id on the page"
+        )
+    if not (anchor.get("text", "").strip() or anchor.get("aria-label", "").strip()):
+        problems.append(f"{page.rel}: SKIP-LINK: skip link has no text")
+
+
+def check_motion(root: Path, problems: list[str]) -> None:
+    css_path = root / "assets" / "site.css"
+    if not css_path.exists():
+        return
+    css = re.sub(r"/\*.*?\*/", "", css_path.read_text(encoding="utf-8"), flags=re.S)
+    stack: list[str] = []
+    buf = ""
+    for ch in css:
+        if ch == "{":
+            stack.append(buf.strip())
+            buf = ""
+        elif ch == "}":
+            if stack:
+                stack.pop()
+            buf = ""
+        elif ch == ";":
+            declaration = buf.strip()
+            buf = ""
+            if re.match(r"(scroll-behavior\s*:\s*smooth|animation\s*:)", declaration):
+                if not any(
+                    "prefers-reduced-motion: no-preference" in prelude for prelude in stack
+                ):
+                    prop = declaration.split(":", 1)[0].strip()
+                    problems.append(
+                        f"assets/site.css: MOTION: `{prop}` outside "
+                        "@media (prefers-reduced-motion: no-preference)"
+                    )
+        else:
+            buf += ch
+
+
+def check_minecraft_stamp(pages: list[Page], problems: list[str]) -> None:
+    stamps: dict[str, str] = {}
+    for page in pages:
+        if not page.rel.startswith("minecraft/"):
+            continue
+        found = [value.strip() for value in re.findall(r"Mis à jour le ([^<]+)<", page.source)]
+        if not found:
+            problems.append(
+                f"{page.rel}: MINECRAFT-STAMP: missing « Mis à jour le … »"
+            )
+        elif len(set(found)) != 1:
+            problems.append(
+                f"{page.rel}: MINECRAFT-STAMP: the page carries different dates: "
+                + ", ".join(sorted(set(found)))
+            )
+        else:
+            stamps[page.rel] = found[0]
+    if len(set(stamps.values())) > 1:
+        detail = ", ".join(f"{rel}={value}" for rel, value in sorted(stamps.items()))
+        problems.append(f"minecraft/*: MINECRAFT-STAMP: dates differ across pages ({detail})")
+
+
 def check_site(root: Path) -> list[str]:
     paths: list[Path] = []
     for dirpath, dirnames, filenames in os.walk(root):
@@ -447,10 +564,15 @@ def check_site(root: Path) -> list[str]:
         check_typo(page, problems)
         check_external_rel(page, problems)
         check_french_only_links(page, problems)
+        check_image_attrs(page, problems)
+        check_skip_link(page, problems)
     check_hreflang(pages, by_canonical, problems)
     check_chrome(pages, problems)
     check_parity(pages, by_canonical, problems)
     check_sitemap(root, pages, problems)
+    check_external_assets(root, pages, problems)
+    check_motion(root, problems)
+    check_minecraft_stamp(pages, problems)
     return problems
 
 
