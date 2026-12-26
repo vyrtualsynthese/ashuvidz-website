@@ -8,6 +8,19 @@ All notable changes to this repository are documented here. The format follows
 
 ### Changed
 
+- Design and content review (2026-12-26): the Minecraft rules agree across the hub, first-steps
+  page and guide on lobby and farm PvP and construction, one Microsoft account per player, the
+  abandoned-plot claim exception, the access whitelist versus the chat link whitelist, the
+  absence of economy/taxes/war mechanics, optional-only mods, `/town set mayor`, the Amis and
+  VIP lobby routes, moderation and appeals, death rules and the town-growth thresholds up to 28
+  inhabitants; the hub summary and first-steps paragraphs link to the guide as the single home
+  for the full rules, and all three pages share a 26 December 2026 stamp.
+- `assets/site.css` borders use `--hairline-subtle`, `--hairline` and `--hairline-strong` tokens,
+  and `@media (pointer: coarse)` gives small chrome links and buttons a 44 px target.
+- `scripts/check_site.py` adds `EXTERNAL-ASSET`, `IMG-ATTRS`, `SKIP-LINK`, `MOTION` and
+  `MINECRAFT-STAMP`; each has a negative fixture and a test.
+- The README documents the rules list, adding a checker rule, asset-format scope, external-link
+  `noopener noreferrer`, and the browser check.
 - The Premiers pas page uses the guide's sticky step directory on desktop, with each numbered
   step card laid out as a left rail (number and title) and a measured explanation column; the
   Minecraft address figure gets the wider column so the host name stays on one line.
@@ -40,6 +53,10 @@ All notable changes to this repository are documented here. The format follows
 
 ### Added
 
+- `docs/design.md`, the current design contract (palette and contrast, type, breakpoints,
+  motion, asset and external-request rules, weight budget, browser check), linked from the
+  README; the dated 2026-11-18 spec gains a 2026-12-26 amendment correcting its palette and page
+  count and recording the Minecraft pages' French-only status.
 - The French-only Minecraft page at `/minecraft/`: server address, port and version,
   whitelist access through Discord, the rules in short, and the optional « Ashulab 26.3 Fabric »
   Prism modpack with its download and import links. It now also carries the « Nouveau joueur ? »

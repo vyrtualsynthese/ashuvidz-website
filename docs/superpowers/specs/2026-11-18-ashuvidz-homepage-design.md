@@ -312,3 +312,50 @@ what changed, within the same palette, type and no-build rules.
   across its pages, requires one `aria-current="page"` link on the page's own nav entry, and
   checks that the language switch points at the twin (or shows only the current language on a
   French-only page). The footer's « Mis à jour le … » stamp is the one allowed per-page difference.
+
+## Amendment: 2026-12-26 design and content review
+
+A review of the live site against the design rules and the Minecraft rules found contradictions,
+missing rules and gaps between the dated text above and what the repository now holds. The
+current contract lives in `docs/design.md`; this section corrects the record and does not rewrite
+the verified facts above.
+
+- **Palette actuals.** The stylesheet uses `--muted: #a3abbc` (8.28:1 on void, 7.43:1 on night),
+  not the `#8C97B0` of the table above. The brand table's `ink` (`#05070F`) has no CSS token and
+  is not used: the hero veil is drawn with semi-transparent void gradients. `--accent` is
+  `#f2545b`, aliased as `--coral`, and is used for small mono labels as well because it clears
+  the 4.5:1 normal-text bar on both surfaces (5.63:1 on void, 5.05:1 on night), not only large
+  text. Borders use `--hairline-subtle`, `--hairline` and `--hairline-strong` tokens; only the
+  hero gradients keep raw `rgba()`.
+- **Signpost, not a guide.** "Signpost, not a guide" still describes the three channel pages.
+  The three French-only Minecraft pages are a server reference added for the community and do not
+  turn the home, about or partners page into a guide.
+- **French-only pages and page count.** `/minecraft/`, `/minecraft/premiers-pas/` and
+  `/minecraft/guide/` are French-only by design: `lang="fr"`, canonical URL, no `hreflang`
+  alternates and no English twin, so the French-only exemption in the twin check is intended.
+  The sitemap lists nine URLs and the repository holds ten HTML files because `404.html` is
+  `noindex` and out of the sitemap. The footer keeps the email and copyright on every page; the
+  three Minecraft pages also carry the Minecraft navigation and the guide footer repeats the
+  « Mis à jour le … » stamp.
+- **Motion and targets.** Smooth scrolling, the hero entrance and the button lift are guarded by
+  `prefers-reduced-motion: no-preference`; the hover lift is also limited to `hover: hover`. On
+  `pointer: coarse`, small chrome links and buttons take a 44 px minimum block size.
+- **Weight budget and targets.** The "under 200 KB" target is defined as **200 KiB** for a page's
+  initial load: its own HTML, `assets/site.css`, both preloaded WOFF2 fonts and every image it
+  loads, counted as repository file sizes. The heaviest page is the home page at about 191 KiB.
+  Lighthouse performance 95 and accessibility 100 remain manual targets, not merge gates; the
+  gates are `scripts/check_site.py` and `tests/`.
+- **Checker rules added.** `EXTERNAL-ASSET` refuses an asset loaded from another host (HTML or
+  CSS), `IMG-ATTRS` requires `alt`, positive numeric `width` and `height` on every `<img>`,
+  `SKIP-LINK` requires a skip link targeting an existing id on every page with `<main>`, `MOTION`
+  requires smooth scrolling and animations inside the reduced-motion guard, and
+  `MINECRAFT-STAMP` requires the three Minecraft date stamps to match.
+- **Content.** The Minecraft rules pages now agree on PvP (lobbies none, farm nature allowed with
+  protectable plots), construction (lobbies plots only, farm open in the wild), account sharing
+  (one Microsoft account per player, never shared), the abandoned-plot exception to claim
+  protection, the distinction between the access whitelist and the chat link whitelist, the
+  absence of economy/taxes/war mechanics and of a declaration mechanic for cities, the optional
+  mods rule (vanilla client fully sufficient; optional client mods accepted; a required mod only
+  by written decision), `/town set mayor`, the Amis and VIP lobby routes, moderation, sanctions
+  and appeal paths, death rules, the town-size thresholds 1, 3, 6, 10, 15, 21 and 28, and a
+  common-rules summary on the hub that links to the guide as the single home for the full rules.

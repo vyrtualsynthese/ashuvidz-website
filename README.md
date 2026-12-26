@@ -29,12 +29,28 @@ The checker needs nothing but the Python standard library. It reads every page a
 internal links, empty `href`, missing head metadata, a broken French/English twin, hreflang that
 does not point back, twin pages whose internal destinations differ, a page missing from the
 sitemap, French typography slips, a header, footer or language switch that drifts from its
-language's other pages, external links without the right `rel` or a new-window cue, and
-French-only Minecraft links on an English page without `lang="fr"` and a `(FR)` cue. It prints one
-line per problem and exits non-zero when there is any.
+language's other pages, external links without the right `rel` or a new-window cue, French-only
+Minecraft links on an English page without `lang="fr"` and a `(FR)` cue, assets loaded from
+another host, images without `alt` and positive `width`/`height`, pages with `<main>` but no skip
+link, smooth scrolling or animations outside the reduced-motion guard, and a « Mis à jour le … »
+date that differs across the three Minecraft pages. The typography rule checks U+00A0 before `:`
+and `;`, U+202F before `!` and `?`, the typographic apostrophe, and no em dash, en dash or full
+stop at the end of a heading; it reads visible text, titles and descriptions, not attributes such
+as URLs. It prints one line per problem and exits non-zero when there is any.
+
+To add a checker rule, write the check in `scripts/check_site.py`, add a negative fixture under
+`tests/fixtures/` and a test in `tests/test_check_site.py`, and update the rule list in the
+script docstring and in this README. Every rule needs a failing fixture so the test proves the
+check fails on the defect.
 
 The Minecraft pages carry a « Mis à jour le … » date; update it on the hub, first-steps page and
-guide whenever a server rule or command changes.
+guide whenever a server rule or command changes. The Minecraft rules live in the guide;
+the hub summary and first-steps paragraphs link to it rather than restating a rule.
+
+The design contract — palette and contrast, type, breakpoints, motion, asset rules, weight budget
+and the browser check — is in [`docs/design.md`](docs/design.md). After changing HTML or CSS, load
+every page in a browser at 1280, 390 and 320 px and read the screenshots before opening a pull
+request.
 
 ## Update and deploy
 
@@ -67,6 +83,8 @@ sidecar has not run yet or failed; check `kubectl logs` on the `ashuvidz` deploy
 | `favicon.ico` | Browser tab icon, generated from the logo. |
 | `scripts/check_site.py` | The pre-merge check described under Quick start. |
 | `tests/` | The checker's own tests and their fixture trees. Not part of the site. |
+| `docs/design.md` | The current design contract: tokens, contrast, type, breakpoints, motion, assets, weight budget, browser check. |
+| `docs/superpowers/specs/` | The dated design record; corrections are added as amendments, not edits. |
 | `robots.txt`, `sitemap.xml` | Crawler rules and the nine-URL sitemap. |
 | `404.html` | Not-found page, bilingual and `noindex`. The homelab chart must map it with `error_page` before nginx serves it. |
 
@@ -86,8 +104,24 @@ site. `robots.txt` keeps crawlers out of the Markdown files, but it is not acces
 The hero is a 1920×1080 WebP and the logo a 400×400 WebP, both already resized for display.
 Keep new images in the same shape: WebP for photos and gradients, no unused source files in the
 repository. `assets/og-image.jpg` is the 1200×630 social preview used by the Open Graph and
-Twitter meta tags.
+Twitter meta tags; it stays JPEG because some link previewers do not accept WebP there. The
+favicon is `favicon.ico` and the touch icon PNG because the platforms expect those formats.
+Every asset is served from this repository: the checker refuses an image, script, stylesheet or
+CSS `url()` loaded from another host.
 
 The two fonts are self-hosted from `assets/fonts/` as WOFF2, so no visitor request leaves for a
 font CDN. Each has its SIL Open Font License next to it: `OFL-Anton.txt` and
 `OFL-IBMPlexMono.txt`.
+
+External links open in a new tab with `target="_blank" rel="noopener noreferrer"`. `noopener`
+stops the opened page from controlling this one through `window.opener`; `noreferrer` also omits
+the `Referer` header, so a new-tab click sends no source URL to the destination. Affiliate links
+add `sponsored`. The checker requires the matching new-window cue in the link text on every
+`target="_blank"` link.
+
+## Browser check
+
+The merge gates are the checker and its tests, but a source review does not close visual work.
+After changing HTML or CSS, serve the tree locally and inspect every page at 1280 px, 390 px and
+320 px wide: no horizontal overflow, no console error or failed request, zero axe violations, and
+visible keyboard focus and skip link. The detail is in [`docs/design.md`](docs/design.md).
