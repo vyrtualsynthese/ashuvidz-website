@@ -1,0 +1,18 @@
+kind: pipeline
+type: docker
+name: default
+
+steps:
+  - name: check-site
+    image: python:3.12-alpine
+    commands:
+      - python3 scripts/check_site.py
+
+  - name: tests
+    image: python:3.12-alpine
+    commands:
+      - python3 -m unittest discover -s tests -v
+
+when:
+  - event: [push, pull_request, manual]
+    branch: [develop, main]
